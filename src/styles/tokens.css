@@ -1,0 +1,33 @@
+:root {
+  --ink-0: #07080a;
+  --ink-1: #0f1214;
+  --bone: #eceae4;
+  --bone-2: #dad6cc;
+  --teal: #16b9cc;
+  --teal-deep: #0b6e7f;
+  --signal: #ff6a1a;
+  --mute-d: rgba(236, 234, 228, 0.66);
+  --mute-l: #4e5559;
+  --rule-d: rgba(236, 234, 228, 0.12);
+
+  --f-display: 'Archivo Variable', 'Archivo Fallback', system-ui, sans-serif;
+  --f-text: 'Inter Tight Variable', 'Inter Fallback', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --f-serif: 'Instrument Serif', Georgia, serif;
+
+  --fs-xl: clamp(40px, 8.4vw, 156px);
+  --fs-l: clamp(38px, 6.4vw, 96px);
+  --fs-h3: clamp(24px, 2.4vw, 34px);
+  --fs-body: clamp(17px, 1.1vw, 18px);
+  --fs-label: clamp(11px, 0.85vw, 13px);
+
+  --gut: clamp(20px, 4vw, 64px);
+  --col-gap: clamp(12px, 1.6vw, 24px);
+  --hdr-h: 68px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --stretch: 100%;
+}
+
+/* fallback metrics to keep CLS low */
+@font-face { font-family: 'Archivo Fallback'; src: local('Arial'); size-adjust: 104%; ascent-override: 88%; descent-override: 21%; }
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'); size-adjust: 98%; ascent-override: 92%; descent-override: 23%; }

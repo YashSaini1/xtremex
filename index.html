@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>XtremeX XMR-001 · Hybrid AC-electric coiled-tubing exploration rig</title>
+  <meta name="description" content="The XMR-001 is a hybrid AC-electric coiled-tubing and rotary exploration drilling rig. Maiden hole in Arizona: 4,975 ft total depth at 400 ft/day average." />
+  <meta name="theme-color" content="#07080A" />
+  <meta property="og:title" content="XtremeX XMR-001" />
+  <meta property="og:description" content="Deeper · Faster · Greener · Safer. One electric platform. Coil and rotary in a single rig." />
+  <meta property="og:image" content="/media/img/img-10-meta-og-image-1200x630.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" as="image" href="/hero/poster-01.avif" type="image/avif" fetchpriority="high" />
+</head>
+<body>
+  <a class="skip" href="#why">Skip the film</a>
+
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__read mono"><span class="loader__label">SURFACE</span> · <span id="loaderFt">000</span> FT</div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+    <div class="loader__pct mono" id="loaderPct">0%</div>
+  </div>
+
+  <!-- Header -->
+  <header class="hdr" id="hdr">
+    <a class="hdr__logo" href="#top" aria-label="XtremeX home"><img src="/media/img/logo-white.webp" alt="XtremeX" width="150" height="38" /></a>
+    <div class="hdr__index mono" aria-live="polite"><span class="hdr__num" id="secNum">00</span><span class="hdr__roll"><span id="secName">XMR-001</span></span></div>
+    <nav class="hdr__nav" aria-label="Primary">
+      <a class="ul" href="#results">Results</a>
+      <a class="ul" href="#modes">Machine</a>
+      <a class="ul" href="#intel">Intelligence</a>
+      <a class="ul" href="#pedigree">Pedigree</a>
+    </nav>
+    <a class="btn btn--sm magnetic" href="#partner"><span>Enquire</span></a>
+  </header>
+
+  <!-- Depth gauge -->
+  <div class="gauge" id="gauge" aria-hidden="true">
+    <div class="gauge__track"><i class="gauge__fill" id="gaugeFill"></i></div>
+    <div class="gauge__ticks"></div>
+    <div class="gauge__read mono"><b id="gaugeFt">0</b> FT<span id="gaugeTag"></span></div>
+  </div>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero" data-sec="XMR-001" aria-label="XMR-001 film">
+      <div class="hero__stage">
+        <picture class="hero__poster">
+          <source srcset="/hero/poster-01.avif" type="image/avif" />
+          <img src="/hero/poster-01.webp" alt="XMR-001 drilling rig seen from above on a desert pad in Arizona" width="1280" height="720" fetchpriority="high" />
+        </picture>
+        <div class="hero__posters" aria-hidden="true"></div>
+        <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="hero__dim" id="heroDim"></div>
+        <div class="hero__vignette"></div>
+        <div class="grain"></div>
+        <div class="letterbox letterbox--t"></div>
+        <div class="letterbox letterbox--b"></div>
+
+        <!-- Chapter 1 -->
+        <div class="ch ch1">
+          <p class="mono label"><i class="live"></i>XMR-001 · ARIZONA · ACTIVE</p>
+          <h1 class="display-xl split">Built to reach what conventional rigs can't.</h1>
+        </div>
+        <!-- Chapter 2 -->
+        <div class="ch ch2">
+          <p class="ch2__line split">One electric platform. Coil and rotary in a single rig.</p>
+          <div class="chip mono"><span>TARGET DEPTH</span><b>500–2,000 m</b></div>
+        </div>
+        <!-- Chapter 3 -->
+        <div class="ch ch3" aria-hidden="true">
+          <svg class="leaders" viewBox="0 0 1600 900" preserveAspectRatio="none">
+            <path d="M 820 170 L 960 120 L 1180 120" />
+            <path d="M 800 380 L 980 330 L 1220 330" />
+            <path d="M 610 560 L 430 620 L 210 620" />
+            <circle cx="820" cy="170" r="5" /><circle cx="800" cy="380" r="5" /><circle cx="610" cy="560" r="5" />
+          </svg>
+          <span class="lead lead--1 mono">15 m MAST</span>
+          <span class="lead lead--2 mono">AC-ELECTRIC TOP DRIVE</span>
+          <span class="lead lead--3 mono">COIL REEL</span>
+        </div>
+        <!-- Chapter 4 -->
+        <div class="ch ch4">
+          <div class="big-num" id="crewNum">18</div>
+          <p class="mono label">CREW ON PAD · VS 18 CONVENTIONAL</p>
+        </div>
+        <!-- Chapter 5 -->
+        <div class="ch ch5">
+          <p class="tagline"><span>Deeper</span><i>·</i><span>Faster</span><i>·</i><span>Greener</span><i>·</i><span>Safer</span></p>
+        </div>
+        <!-- Chapter 6 -->
+        <div class="ch ch6">
+          <div class="slot mono"><div class="slot__reel"><span>01 · COIL PRE-COLLAR</span><span>02 · ROTARY</span></div></div>
+        </div>
+        <!-- Chapter 7 -->
+        <div class="ch ch7">
+          <p class="mono label teal">4,975 FT · TD</p>
+          <h2 class="display-xl split">Then, the answer.</h2>
+        </div>
+
+        <div class="hint mono" id="hint"><span>SCROLL TO DRILL</span><i></i></div>
+        <div class="hero__time mono" id="heroTime">00:00 / 00:50</div>
+      </div>
+    </section>
+
+    <!-- ================= 5.1 WHY ================= -->
+    <section class="why" id="why" data-sec="Why it matters">
+      <div class="why__bg" aria-hidden="true">
+        <picture><source srcset="/media/img/img-03-statement-strata-band@1280.avif 1280w, /media/img/img-03-statement-strata-band@1920.avif 1920w, /media/img/img-03-statement-strata-band@2560.avif 2560w" sizes="100vw" type="image/avif" /><img src="/media/img/img-03-statement-strata-band@1920.webp" srcset="/media/img/img-03-statement-strata-band@1280.webp 1280w, /media/img/img-03-statement-strata-band@1920.webp 1920w, /media/img/img-03-statement-strata-band@2560.webp 2560w" sizes="100vw" alt="" loading="lazy" decoding="async" /></picture>
+        <canvas class="shader" data-shader></canvas>
+      </div>
+      <div class="why__pin">
+        <p class="mono label sec-label">01 · WHY IT MATTERS</p>
+        <p class="manifesto" id="manifesto">The world needs the metals. <em>Discovery</em> takes decades. We built the fastest way to <em>find them.</em></p>
+      </div>
+      <div class="stats grid">
+        <div class="stat" tabindex="0"><b class="stat__n">16–29<small>yrs</small></b><p>From discovery to production, with 10–12 of them in exploration.</p><span class="stat__src mono">S&amp;P GLOBAL MARKET INTELLIGENCE, 2023–24</span></div>
+        <div class="stat" tabindex="0"><b class="stat__n">30<small>%</small></b><p>Projected copper shortfall by 2035.</p><span class="stat__src mono">IEA CRITICAL MINERALS OUTLOOK 2025</span></div>
+        <div class="stat" tabindex="0"><b class="stat__n">40<small>%</small></b><p>Projected lithium shortfall by 2035.</p><span class="stat__src mono">IEA CRITICAL MINERALS OUTLOOK 2025</span></div>
+        <div class="stat" tabindex="0"><b class="stat__n">$2.1<small>T</small></b><p>Investment needed by 2050, about $250 B of it for copper.</p><span class="stat__src mono">BLOOMBERGNEF 2024, BHP 2025</span></div>
+      </div>
+    </section>
+
+    <!-- ================= 5.2 RESULTS ================= -->
+    <section class="results bone" id="results" data-sec="Field results">
+      <div class="results__grid grid">
+        <div class="results__head">
+          <p class="mono label sec-label">02 · FIELD RESULTS · XMT-HOLE 1, ARIZONA</p>
+          <h2 class="display-l split-h">Measured against conventional rigs.</h2>
+          <p class="note">Maiden hole of the XMR-001. Averages are elapsed-time figures for the full hole; speed comparisons use offset holes drilled with conventional equipment at 107–119 ft/day.</p>
+        </div>
+        <div class="results__nums">
+          <div class="rnum"><b data-count="400">0</b><span class="mono">FT/DAY AVERAGE</span><p>4,775 ft in 12.0 days.</p></div>
+          <div class="rnum"><b data-count="3.3" data-to2="3.7" data-dec="1">0</b><span class="mono">× FASTER</span><p>Than conventional offsets.</p></div>
+          <div class="rnum"><b data-count="4975" data-sep="1">0</b><span class="mono">FT TOTAL DEPTH</span><p>33 % deeper than offsets.</p></div>
+          <div class="rnum"><b data-count="50" data-prefix="~" data-suffix="%">0</b><span class="mono">LOWER COST / FT</span><p>All-in, to ~3,700 ft. 0 hole problems.</p></div>
+        </div>
+      </div>
+      <figure class="race grid">
+        <figcaption class="race__cap"><span class="mono label">FIG. 02.1</span><h3>Pre-collar, 200 → 2,000 ft. Elapsed days.</h3></figcaption>
+        <svg class="race__svg" viewBox="0 0 1000 300" role="img" aria-label="Bar chart: Offset hole 1 tricone 9.5 days, XMT-Hole 2 directional 6.4 days, XMT-Hole 1 coil only 3.6 days">
+          <g class="race__axis"><path d="M 260 20 V 270" /><path d="M 260 270 H 980" /></g>
+          <g class="race__grid">
+            <path d="M 335.8 20 V 270" /><path d="M 411.6 20 V 270" /><path d="M 487.4 20 V 270" /><path d="M 563.2 20 V 270" /><path d="M 639 20 V 270" /><path d="M 714.8 20 V 270" /><path d="M 790.6 20 V 270" /><path d="M 866.4 20 V 270" /><path d="M 942.2 20 V 270" />
+          </g>
+          <g class="race__ticks mono"><text x="260" y="292">0</text><text x="411.6" y="292">2</text><text x="563.2" y="292">4</text><text x="714.8" y="292">6</text><text x="866.4" y="292">8</text><text x="980" y="292">DAYS</text></g>
+        </svg>
+        <div class="race__bars">
+          <button class="bar" data-days="9.5" data-ftd="~189" type="button"><span class="bar__name">Offset hole 1 <em>tricone</em></span><span class="bar__track"><i></i><b class="mono">9.5 d</b></span><span class="bar__tip mono">≈ 189 FT/DAY</span></button>
+          <button class="bar" data-days="6.4" data-ftd="~281" type="button"><span class="bar__name">XMT-Hole 2 <em>directional</em></span><span class="bar__track"><i></i><b class="mono">6.4 d</b></span><span class="bar__tip mono">≈ 281 FT/DAY</span></button>
+          <button class="bar bar--x" data-days="3.6" data-ftd="~500" type="button"><span class="bar__name">XMT-Hole 1 <em>coil only</em></span><span class="bar__track"><i></i><b class="mono">3.6 d</b></span><span class="bar__tip mono">≈ 500 FT/DAY</span></button>
+        </div>
+        <p class="disclaimer">Results come from a small number of holes, are XtremeX's own, and have not been independently verified. Offset holes differ in hole size, equipment and conditions. Ft/day in tooltips = 1,800 ft ÷ elapsed days.</p>
+      </figure>
+    </section>
+
+    <!-- ================= 5.3 MODES ================= -->
+    <section class="modes" id="modes" data-sec="Two ways to drill">
+      <div class="modes__pin">
+        <div class="modes__top">
+          <h2 class="display-l split-h">Two ways to drill. One machine.</h2>
+          <ol class="modes__index mono" aria-label="Modes">
+            <li class="is-on">01 COIL</li><li>02 ROTARY</li><li>03 CORE</li><li>04 INTELLIGENCE</li><i class="modes__ul"></i>
+          </ol>
+        </div>
+        <div class="modes__track" id="modesTrack">
+          <article class="panel">
+            <div class="panel__media"><video muted playsinline loop preload="none" poster="/media/video/vid-01-coil-injector-720p-poster.webp" data-autoplay aria-label="Injector head gripping coiled tubing"><source src="/media/video/vid-01-coil-injector-720p.mp4" type="video/mp4" /></video></div>
+            <div class="panel__text">
+              <p class="mono label">01 · COIL</p>
+              <h3>Continuous tube for the pre-collar.</h3>
+              <p>The injector head drives coiled tubing straight down the hole. On XMT-Hole 1 the coil-only pre-collar ran at about 520 ft/day.</p>
+              <dl class="specs"><div><dt class="mono">PRE-COLLAR</dt><dd data-tick="520" data-prefix="~">~520<small>ft/day</small></dd></div><div><dt class="mono">VS CONVENTIONAL</dt><dd data-tick="2.6" data-dec="1">2.6<small>×</small></dd></div></dl>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel__media"><video muted playsinline loop preload="none" poster="/media/video/vid-02-rotary-mast-720p-poster.webp" data-autoplay aria-label="Looking up the mast at the top drive"><source src="/media/video/vid-02-rotary-mast-720p.mp4" type="video/mp4" /></video></div>
+            <div class="panel__text">
+              <p class="mono label">02 · ROTARY</p>
+              <h3>An AC-electric top drive for the deep work.</h3>
+              <p>When the hole needs rotary, the same rig switches over. No second rig, no second mobilisation.</p>
+              <dl class="specs"><div><dt class="mono">TARGET DEPTH</dt><dd>500–2,000<small>m</small></dd></div><div><dt class="mono">ONE BIT RE-RUN</dt><dd data-tick="1359" data-sep="1">1,359<small>ft</small></dd></div></dl>
+            </div>
+          </article>
+          <article class="panel panel--core">
+            <div class="panel__media"><canvas class="core3d" id="core3d" aria-label="Rotating 3D drill core sample"></canvas><div class="core-fallback"><video muted playsinline loop preload="none" poster="/media/video/vid-03-core-turntable-720p-poster.webp" data-autoplay aria-label="Drill core sample turning on a plinth"><source src="/media/video/vid-03-core-turntable-720p.mp4" type="video/mp4" /></video></div></div>
+            <div class="panel__text">
+              <p class="mono label">03 · CORE</p>
+              <h3>Wireline coring from the same rig.</h3>
+              <p>Pre-collar with coil, drill on with rotary, then pull core without changing rigs. The rock comes up in order.</p>
+              <dl class="specs"><div><dt class="mono">TOTAL DEPTH</dt><dd data-tick="4975" data-sep="1">4,975<small>ft</small></dd></div><div><dt class="mono">HOLE PROBLEMS</dt><dd data-tick="0">0</dd></div></dl>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel__media"><video muted playsinline loop preload="none" poster="/media/video/vid-04-cabin-night-720p-poster.webp" data-autoplay aria-label="Operator cabin at night looking out at the lit mast"><source src="/media/video/vid-04-cabin-night-720p.mp4" type="video/mp4" /></video></div>
+            <div class="panel__text">
+              <p class="mono label">04 · INTELLIGENCE</p>
+              <h3>The agent supports the driller.</h3>
+              <p>Every second is recorded and the full hole is re-analysed every hour. It does not replace the driller.</p>
+              <dl class="specs"><div><dt class="mono">DATA RESOLUTION</dt><dd data-tick="1">1<small>sec</small></dd></div><div><dt class="mono">FULL-HOLE RE-ANALYSIS</dt><dd>Hourly</dd></div></dl>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5.4 EXPLORE ================= -->
+    <section class="explore" id="explore" data-sec="Explore the machine">
+      <div class="explore__pin">
+        <canvas class="explore__gl" id="exploreGL" aria-hidden="true"></canvas>
+        <img class="explore__fallback" src="/media/img/photo-p12@1920.webp" alt="XMR-001 rig at dusk" loading="lazy" />
+        <div class="explore__hot" id="hotspots"></div>
+        <div class="explore__ui">
+          <p class="mono label sec-label">04 · EXPLORE THE MACHINE</p>
+          <h2 class="display-l split-h">Take it apart.</h2>
+          <ul class="parts" id="partsList">
+            <li><button type="button" data-part="mast"><span class="mono">01</span>Mast</button></li>
+            <li><button type="button" data-part="topdrive"><span class="mono">02</span>Top drive</button></li>
+            <li><button type="button" data-part="injector"><span class="mono">03</span>Injector head</button></li>
+            <li><button type="button" data-part="gooseneck"><span class="mono">04</span>Gooseneck</button></li>
+            <li><button type="button" data-part="reel"><span class="mono">05</span>Coil reel</button></li>
+            <li><button type="button" data-part="cabin"><span class="mono">06</span>Cabin</button></li>
+          </ul>
+          <p class="mono explore__hint">DRAG TO ROTATE · CLICK A PART</p>
+        </div>
+        <aside class="partcard" id="partCard" aria-live="polite" hidden>
+          <p class="mono label" id="pcNum"></p><h3 id="pcTitle"></h3><p id="pcText"></p>
+          <button type="button" class="partcard__x mono" id="pcClose" aria-label="Close part details">CLOSE ✕</button>
+        </aside>
+        <p class="explore__note mono">PROCEDURAL MODEL · RENDERINGS ARE ILLUSTRATIVE</p>
+      </div>
+    </section>
+
+    <!-- ================= 5.5 INTEL ================= -->
+    <section class="intel" id="intel" data-sec="Every second, read">
+      <div class="intel__bg" aria-hidden="true"><picture><source srcset="/media/img/img-04-intel-cabin-night@640.avif 640w, /media/img/img-04-intel-cabin-night@1280.avif 1280w, /media/img/img-04-intel-cabin-night@1920.avif 1920w" sizes="100vw" type="image/avif" /><img src="/media/img/img-04-intel-cabin-night@1920.webp" srcset="/media/img/img-04-intel-cabin-night@640.webp 640w, /media/img/img-04-intel-cabin-night@1280.webp 1280w, /media/img/img-04-intel-cabin-night@1920.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async" /></picture><canvas class="shader" data-shader></canvas></div>
+      <div class="intel__inner grid">
+        <div class="intel__head">
+          <p class="mono label sec-label">05 · DRILLING INTELLIGENCE</p>
+          <h2 class="display-l split-h">Every second, read.</h2>
+        </div>
+        <div class="console" id="console" role="log" aria-label="Illustrative telemetry feed">
+          <div class="console__bar mono"><span><i class="live"></i>XMT-HOLE · TELEMETRY</span><span id="clock">00:00:00</span><span class="console__tag">ILLUSTRATIVE FEED</span></div>
+          <div class="console__head mono"><span>TIME</span><span>DEPTH FT</span><span>ROP FT/H</span><span>WOB KLB</span><span>PRESS PSI</span></div>
+          <div class="console__body mono" id="consoleBody"></div>
+        </div>
+        <div class="caps">
+          <article class="cap tilt"><b class="cap__n">1<small>sec</small></b><h3>Data resolution</h3><p>Every sensor channel, recorded each second.</p><i class="cap__spec"></i></article>
+          <article class="cap tilt"><b class="cap__n">Hourly</b><h3>Full-hole re-analysis</h3><p>The whole hole, re-read every hour as it gets deeper.</p><i class="cap__spec"></i></article>
+          <article class="cap tilt"><b class="cap__n">Rig + office</b><h3>Alerts that reach people</h3><p>By phone and email. The agent supports the driller; it does not replace them.</p><i class="cap__spec"></i></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5.6 FOOTPRINT ================= -->
+    <section class="foot bone" id="footprint" data-sec="Footprint">
+      <div class="foot__head grid">
+        <p class="mono label sec-label">06 · FOOTPRINT · SAME PROGRAM</p>
+        <h2 class="display-l split-h">Same program. A third of the pad.</h2>
+      </div>
+      <div class="picto" id="picto"></div>
+      <div class="outcomes grid">
+        <div class="oc"><b><span class="mono">&gt;</span><span data-count="55">0</span>%</b><p>Less diesel CO₂e</p></div>
+        <div class="oc"><b><span data-count="67">0</span>%</b><p>Less human exposure, with 94 % fewer touch points</p></div>
+        <div class="oc"><b><span data-count="99">0</span>%</b><p>Less water CO₂e</p></div>
+      </div>
+      <p class="disclaimer grid-inset">Comparison for the same drilling program, conventional setup vs XMR-001. XtremeX figures, not independently verified.</p>
+    </section>
+
+    <!-- ================= 5.7 ARCHIVE ================= -->
+    <section class="archive" id="archive" data-sec="Field archive">
+      <div class="archive__head grid">
+        <div><p class="mono label sec-label">07 · FIELD ARCHIVE</p><h2 class="display-l split-h">Contact sheet.</h2></div>
+        <div class="chips" role="group" aria-label="Filter photos">
+          <button type="button" class="chipf is-on" data-f="all">All</button><button type="button" class="chipf" data-f="rig">Rig</button><button type="button" class="chipf" data-f="pad">Pad</button><button type="button" class="chipf" data-f="night">Night</button><button type="button" class="chipf" data-f="crew">Crew</button>
+        </div>
+      </div>
+      <div class="masonry" id="masonry"></div>
+      <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+        <figure><img id="lbImg" alt="" /><figcaption class="mono" id="lbCap"></figcaption></figure>
+        <button type="button" class="lb__btn lb__prev mono" id="lbPrev" aria-label="Previous photo">←</button>
+        <button type="button" class="lb__btn lb__next mono" id="lbNext" aria-label="Next photo">→</button>
+        <button type="button" class="lb__btn lb__close mono" id="lbClose" aria-label="Close viewer">ESC ✕</button>
+      </div>
+    </section>
+
+    <!-- ================= 5.8 PEDIGREE ================= -->
+    <section class="ped" id="pedigree" data-sec="Pedigree">
+      <div class="ped__pin">
+        <p class="mono label sec-label">08 · PEDIGREE</p>
+        <h2 class="display-l split-h">We've built this before.</h2>
+        <blockquote class="quote"><p>“The mining sector can move forward by adopting technologies proven in other industries.”</p><footer class="mono">TOM WOOD · CHAIRMAN &amp; CO-FOUNDER</footer></blockquote>
+        <div class="rail">
+          <svg class="rail__svg" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M 0 10 H 1000" /></svg>
+          <ol class="rail__nodes">
+            <li tabindex="0"><span class="yr odo" data-yr="1997">0000</span><p>Hybrid coiled-tubing drilling introduced in oil &amp; gas.</p></li>
+            <li tabindex="0"><span class="yr odo" data-yr="2005">0000</span><p>Move to AC variable-frequency drive.</p></li>
+            <li tabindex="0"><span class="yr">2007–13</span><p>Newmont joint-venture pilot by predecessor Xtreme Coil &amp; Drilling.</p></li>
+            <li tabindex="0"><span class="yr">Today</span><p>XMR-001 maiden hole to 4,975 ft.</p></li>
+            <li tabindex="0" class="rail__future"><span class="yr odo" data-yr="2030">0000</span><p>Vision: an autonomous rig that drills, cores and reads the rock.</p><picture><source srcset="/media/img/img-08-pedigree-autonomous-2030@640.avif 640w, /media/img/img-08-pedigree-autonomous-2030@1280.avif 1280w" sizes="(max-width:900px) 50vw, 20vw" type="image/avif" /><img src="/media/img/img-08-pedigree-autonomous-2030@640.webp" srcset="/media/img/img-08-pedigree-autonomous-2030@640.webp 640w, /media/img/img-08-pedigree-autonomous-2030@1280.webp 1280w" sizes="(max-width:900px) 50vw, 20vw" alt="Concept render of a future autonomous rig at blue hour" loading="lazy" decoding="async" /></picture></li>
+          </ol>
+        </div>
+        <p class="ped__foot"><b>150+</b> rigs built before by the founders.</p>
+      </div>
+    </section>
+
+    <!-- ================= 5.9 PARTNER ================= -->
+    <section class="partner" id="partner" data-sec="Partner with us">
+      <div class="partner__head grid"><p class="mono label sec-label">09 · PARTNER WITH US</p><h2 class="display-l split-h">Drill with us.</h2></div>
+      <div class="cards">
+        <a class="card" href="mailto:info@xtremexmining.com?subject=Drilling%20programs">
+          <div class="card__img"><picture><source srcset="/media/img/img-05-partner-programs@600.avif 600w, /media/img/img-05-partner-programs@900.avif 900w, /media/img/img-05-partner-programs@1200.avif 1200w" sizes="(max-width:900px) 100vw, 33vw" type="image/avif" /><img src="/media/img/img-05-partner-programs@900.webp" srcset="/media/img/img-05-partner-programs@600.webp 600w, /media/img/img-05-partner-programs@900.webp 900w, /media/img/img-05-partner-programs@1200.webp 1200w" sizes="(max-width:900px) 100vw, 33vw" alt="The rig on a desert ridge at dawn above a misty valley" loading="lazy" decoding="async" /></picture><video muted playsinline loop preload="none" poster="/media/video/vid-06-programs-card-720p-poster.webp" data-autoplay aria-hidden="true"><source src="/media/video/vid-06-programs-card-720p.mp4" type="video/mp4" /></video></div>
+          <div class="card__body"><span class="mono">01</span><h3>Drilling programs</h3><p>Put the XMR-001 on your next exploration program.</p><span class="card__cta magnetic">Start a program <i>→</i></span></div>
+        </a>
+        <a class="card" href="mailto:info@xtremexmining.com?subject=Investor%20relations">
+          <div class="card__img"><picture><source srcset="/media/img/img-06-partner-investors@600.avif 600w, /media/img/img-06-partner-investors@900.avif 900w, /media/img/img-06-partner-investors@1200.avif 1200w" sizes="(max-width:900px) 100vw, 33vw" type="image/avif" /><img src="/media/img/img-06-partner-investors@900.webp" srcset="/media/img/img-06-partner-investors@600.webp 600w, /media/img/img-06-partner-investors@900.webp 900w, /media/img/img-06-partner-investors@1200.webp 1200w" sizes="(max-width:900px) 100vw, 33vw" alt="Split rock core with copper and teal mineral veins" loading="lazy" decoding="async" /></picture></div>
+          <div class="card__body"><span class="mono">02</span><h3>Investor relations</h3><p>Field results, roadmap and the 2030 autonomous rig.</p><span class="card__cta magnetic">Talk to us <i>→</i></span></div>
+        </a>
+        <a class="card" href="mailto:info@xtremexmining.com?subject=Careers">
+          <div class="card__img"><picture><source srcset="/media/img/img-07-partner-careers@600.avif 600w, /media/img/img-07-partner-careers@900.avif 900w, /media/img/img-07-partner-careers@1200.avif 1200w" sizes="(max-width:900px) 100vw, 33vw" type="image/avif" /><img src="/media/img/img-07-partner-careers@900.webp" srcset="/media/img/img-07-partner-careers@600.webp 600w, /media/img/img-07-partner-careers@900.webp 900w, /media/img/img-07-partner-careers@1200.webp 1200w" sizes="(max-width:900px) 100vw, 33vw" alt="Two crew members in hard hats facing the lit mast at dusk" loading="lazy" decoding="async" /></picture></div>
+          <div class="card__body"><span class="mono">03</span><h3>Careers</h3><p>Six people on pad. Make it one of them.</p><span class="card__cta magnetic">See roles <i>→</i></span></div>
+        </a>
+      </div>
+      <div class="marquee" aria-label="Backers and partners: Baker Hughes, Precision Drilling, Ivanhoe Electric, Colorado School of Mines, GoGreen Partners">
+        <div class="marquee__track" aria-hidden="true">
+          <span>Baker Hughes</span><i>✦</i><span>Precision Drilling</span><i>✦</i><span>Ivanhoe Electric</span><i>✦</i><span>Colorado School of Mines</span><i>✦</i><span>GoGreen Partners</span><i>✦</i>
+          <span>Baker Hughes</span><i>✦</i><span>Precision Drilling</span><i>✦</i><span>Ivanhoe Electric</span><i>✦</i><span>Colorado School of Mines</span><i>✦</i><span>GoGreen Partners</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 5.10 FOOTER ================= -->
+  <footer class="ftr" id="footer" data-sec="Contact">
+    <div class="ftr__cols grid">
+      <div><p class="mono label">HOUSTON</p><address>6575 West Loop South, Suite 500<br />Bellaire, TX 77401</address></div>
+      <div><p class="mono label">CALGARY</p><address>PO Box 68075, Calgary RPO Crowfoot<br />AB T3G 3N8</address></div>
+      <div><p class="mono label">CONTACT</p><a class="ul" href="mailto:info@xtremexmining.com">info@xtremexmining.com</a></div>
+      <div><p class="mono label">XMR-001</p><p>Deeper · Faster · Greener · Safer.</p></div>
+    </div>
+    <div class="ftr__mark">
+      <video muted playsinline loop preload="none" poster="/media/video/vid-07-night-outro-720p-poster.webp" data-autoplay aria-hidden="true"><source src="/media/video/vid-07-night-outro-720p.mp4" type="video/mp4" /></video>
+      <div class="ftr__mask"><span class="wordmark" id="wordmark">XTREMEX</span></div>
+    </div>
+    <p class="legal">© 2026 XtremeX Mining Technology, Inc. Field results are from a small number of holes and have not been independently verified. Renderings are illustrative. Forward-looking statements are subject to risks and uncertainties. This is not an offer of securities.</p>
+  </footer>
+
+  <button class="audio mono" id="audioBtn" type="button" aria-pressed="false">SOUND <span>OFF</span></button>
+  <div class="cursor" aria-hidden="true"><i class="cursor__dot"></i><i class="cursor__ring"><span></span></i></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
