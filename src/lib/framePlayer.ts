@@ -15,7 +15,7 @@ export interface FramePlayerOpts {
 }
 
 export class FramePlayer {
-  readonly count: number;
+  count: number;
   target = 0;
   current = 0;
   loadedCount = 0;
@@ -36,6 +36,8 @@ export class FramePlayer {
   private h = 0;
   private maxBitmaps: number;
   private parallel: number;
+  private gen = 0; // bumped by setSource so stale fetches/decodes are dropped
+  private first = 60;
 
   constructor(private canvas: HTMLCanvasElement, private opts: FramePlayerOpts) {
     this.count = opts.count;
@@ -61,6 +63,7 @@ export class FramePlayer {
    *  over the whole film (every 24th, then 6th, then 2nd frame), so a fast scroll anywhere always
    *  finds a frame close by. Frames near the playhead jump this queue (see pumpFetch). */
   start(first = 60): Promise<void> {
+    this.first = first;
     const head: number[] = [];
     for (let i = 0; i < Math.min(first, this.count); i++) head.push(i);
     const passes: number[] = [];
@@ -75,6 +78,27 @@ export class FramePlayer {
       };
       check();
     });
+  }
+
+  /** Switch to another frame set (e.g. portrait ↔ landscape on rotation), keeping the same
+   *  relative position in the film. Everything from the old set is dropped. */
+  setSource(count: number, url: (i: number) => string, maxBitmaps = this.maxBitmaps) {
+    const rel = this.count > 1 ? this.target / (this.count - 1) : 0;
+    this.gen++;
+    this.bitmaps.forEach((b) => b.close());
+    this.bitmaps.clear();
+    this.decoding.clear();
+    this.fetching.clear();
+    this.decodeActive = this.fetchActive = 0;
+    this.fetchQueue = [];
+    this.count = count;
+    this.opts = { ...this.opts, count, url };
+    this.maxBitmaps = maxBitmaps;
+    this.blobs = new Array(count);
+    this.loadedCount = 0;
+    this.current = this.target = this.lastTarget = rel * (count - 1);
+    this.drawn = -1;
+    this.start(this.first);
   }
 
   /* ---------- network ---------- */
@@ -93,11 +117,13 @@ export class FramePlayer {
   }
 
   private fetchOne(i: number) {
+    const gen = this.gen;
     this.fetching.add(i);
     this.fetchActive++;
     fetch(this.opts.url(i + 1))
       .then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
       .then((b) => {
+        if (gen !== this.gen) return;
         this.blobs[i] = b;
         this.loadedCount++;
         this.onProgress?.(this.loadedCount);
@@ -105,6 +131,7 @@ export class FramePlayer {
       })
       .catch(() => {})
       .finally(() => {
+        if (gen !== this.gen) return;
         this.fetching.delete(i);
         this.fetchActive--;
         this.pumpFetch();
@@ -157,12 +184,17 @@ export class FramePlayer {
   }
 
   private decodeOne(i: number) {
+    const gen = this.gen;
     this.decoding.add(i);
     this.decodeActive++;
     createImageBitmap(this.blobs[i]!)
-      .then((bmp) => { this.bitmaps.set(i, bmp); this.evict(); })
+      .then((bmp) => {
+        if (gen !== this.gen) { bmp.close(); return; }
+        this.bitmaps.set(i, bmp); this.evict();
+      })
       .catch(() => {})
       .finally(() => {
+        if (gen !== this.gen) return;
         this.decoding.delete(i);
         this.decodeActive--;
         this.pumpDecode();

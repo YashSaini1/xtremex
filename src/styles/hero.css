@@ -80,9 +80,19 @@
 @media (max-width: 767px) {
   .ch1, .ch2, .ch4, .ch6, .ch7 { left: 16px; right: 16px; bottom: 11vh; text-align: left; }
   .ch1::before, .ch2::before, .ch7::before { content: ''; position: absolute; inset: -40px -16px -20px; background: linear-gradient(transparent, rgba(7, 8, 10, 0.8)); z-index: -1; }
-  .lead--1 { left: auto; right: 8px; } .lead--2 { left: auto; right: 8px; } .lead--3 { left: 8px; }
   .hero__time { display: none; }
-  .letterbox { height: 6vh; }
+  .letterbox { height: 6svh; }
+  /* Headlines animate font-stretch 100 → 125 %, so size them for the wide state:
+     "CONVENTIONAL" at 125 % is ~11 em wide, which fits any phone from 334 px up. */
+  .hero .display-xl { font-size: clamp(28px, 8.2vw, 40px); }
+  /* keep chapter text clear of the scroll hint, measured against the small viewport */
+  .ch1 { bottom: calc(6svh + 96px); }
+  .ch2, .ch4, .ch6, .ch7 { bottom: calc(6svh + 40px); }
+  .hint { bottom: calc(6svh + 14px); }
+  /* the 9:16 film is reframed, so leader lines would point at the wrong parts: list the labels */
+  .ch3 { inset: auto 16px calc(6svh + 40px); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .ch3 .leaders { display: none; }
+  .ch3 .lead { position: static; }
 }
 
 .is-reduced .hero__canvas { display: none; }

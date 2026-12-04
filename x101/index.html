@@ -12,7 +12,8 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preload" as="image" href="/hero/poster-01.avif" type="image/avif" fetchpriority="high" />
+  <link rel="preload" as="image" href="/hero/poster-01.avif" type="image/avif" media="not all and (max-width: 767px) and (orientation: portrait)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/hero/m/poster-m-01.avif" type="image/avif" media="(max-width: 767px) and (orientation: portrait)" fetchpriority="high" />
 </head>
 <body>
   <a class="skip" href="#why">Skip the film</a>
@@ -49,6 +50,8 @@
     <section class="hero" id="hero" data-sec="XMR-001" aria-label="XMR-001 film">
       <div class="hero__stage">
         <picture class="hero__poster">
+          <source media="(max-width: 767px) and (orientation: portrait)" srcset="/hero/m/poster-m-01.avif" type="image/avif" />
+          <source media="(max-width: 767px) and (orientation: portrait)" srcset="/hero/m/poster-m-01.webp" type="image/webp" />
           <source srcset="/hero/poster-01.avif" type="image/avif" />
           <img src="/hero/poster-01.webp" alt="XMR-001 drilling rig seen from above on a desert pad in Arizona" width="1280" height="720" fetchpriority="high" />
         </picture>

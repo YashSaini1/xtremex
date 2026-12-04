@@ -12,6 +12,13 @@ export function initHero(): Promise<void> {
   const hint = $('#hint');
   const usePosters = reduced || saveData;
   const mobile = isMobile();
+  // Portrait phones get their own 9:16 film (406x720, cropped to follow the rig); everything
+  // else gets the 16:9 one. Re-checked on rotation.
+  const portraitMQ = matchMedia('(max-width: 767px) and (orientation: portrait)');
+  const pad = (i: number) => String(i).padStart(4, '0');
+  const frameSet = (portrait: boolean) => portrait
+    ? { count: 600, url: (i: number) => `/hero/m/hero-${pad(i)}.webp`, max: 60 }
+    : { count: 1200, url: (i: number) => `/hero/d/hero-${pad(i)}.webp`, max: 90 };
 
   /* ---------- loader ---------- */
   const loader = $('#loader'), lBar = $('#loaderBar'), lPct = $('#loaderPct'), lFt = $('#loaderFt');
@@ -29,18 +36,21 @@ export function initHero(): Promise<void> {
     const box = $('.hero__posters');
     for (let i = 1; i <= 7; i++) {
       const img = new Image();
-      img.src = `/hero/poster-0${i}.webp`; img.alt = ''; img.decoding = 'async';
+      img.src = portraitMQ.matches ? `/hero/m/poster-m-0${i}.webp` : `/hero/poster-0${i}.webp`; img.alt = ''; img.decoding = 'async';
       if (i === 1) img.style.opacity = '1';
       box.appendChild(img);
     }
     ready = Promise.resolve();
     setLoad(1);
   } else {
-    const count = mobile ? 600 : 1200;
-    const dir = mobile ? 'm' : 'd';
     // WebP, not AVIF, for the scrubbed sequence: AVIF frames take ~8x longer to decode
     // (≈43 ms vs ≈5 ms each), which made fast scrolling outrun the decoder.
-    player = new FramePlayer(canvas, { count, url: (i) => `/hero/${dir}/hero-${String(i).padStart(4, '0')}.webp`, maxBitmaps: mobile ? 60 : 90 });
+    const fs0 = frameSet(portraitMQ.matches);
+    player = new FramePlayer(canvas, { count: fs0.count, url: fs0.url, maxBitmaps: fs0.max });
+    portraitMQ.addEventListener('change', (e) => {
+      const n = frameSet(e.matches);
+      player!.setSource(n.count, n.url, n.max);
+    });
     const FIRST = 60;
     player.onProgress = (n) => setLoad(n / FIRST);
     ready = player.start(FIRST);
@@ -71,10 +81,10 @@ export function initHero(): Promise<void> {
   });
 
   /* ---------- master timeline ---------- */
-  const START = player ? (mobile ? 8 : 16) : 0; // skip the film's fade-from-black
+  // film position as 0..1 so it survives a switch between the 1200- and 600-frame sets
+  const START = player ? 16 / 1199 : 0; // skip the film's fade-from-black
   const proxy = { f: START, depth: 0 };
-  if (player) player.current = player.target = START;
-  const total = player ? player.count - 1 : 6;
+  if (player) player.current = player.target = START * (player.count - 1);
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
@@ -82,7 +92,7 @@ export function initHero(): Promise<void> {
       start: 'top top', end: mobile ? '+=500%' : '+=700%',
       onUpdate: (self) => {
         const p = self.progress;
-        if (player) player.target = proxy.f;
+        if (player) player.target = proxy.f * (player.count - 1);
         else {
           const idx = Math.min(6, Math.floor(p * 7));
           hero.querySelectorAll<HTMLImageElement>('.hero__posters img').forEach((img, i) => gsap.to(img, { opacity: i === idx ? 1 : 0, duration: 0.6, overwrite: true }));
@@ -99,7 +109,7 @@ export function initHero(): Promise<void> {
       },
     },
   });
-  tl.to(proxy, { f: total, duration: 1 }, 0);
+  tl.to(proxy, { f: 1, duration: 1 }, 0);
 
   const D = 0.02; // fade length
   // 1 · 0–8 %
