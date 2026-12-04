@@ -12,13 +12,13 @@ export function initHero(): Promise<void> {
   const hint = $('#hint');
   const usePosters = reduced || saveData;
   const mobile = isMobile();
-  // Portrait phones get their own 9:16 film (406x720, cropped to follow the rig); everything
+  // Portrait phones get their own 9:16 film (812x1440, cropped to follow the rig); everything
   // else gets the 16:9 one. Re-checked on rotation.
   const portraitMQ = matchMedia('(max-width: 767px) and (orientation: portrait)');
   const pad = (i: number) => String(i).padStart(4, '0');
   // Bump when a frame set is replaced under the same file names: frames are cached for 30 days
   // (public/_headers), so without a new URL phones keep showing the old frames.
-  const FRAMES_V = { m: 2 }; // desktop frames are unchanged, so their URLs stay unversioned
+  const FRAMES_V = { m: 3 }; // desktop frames are unchanged, so their URLs stay unversioned
   const frameSet = (portrait: boolean) => portrait
     ? { count: 600, url: (i: number) => `/hero/m/hero-${pad(i)}.webp?v=${FRAMES_V.m}`, max: 60 }
     : { count: 1200, url: (i: number) => `/hero/d/hero-${pad(i)}.webp`, max: 90 };
@@ -39,7 +39,7 @@ export function initHero(): Promise<void> {
     const box = $('.hero__posters');
     for (let i = 1; i <= 7; i++) {
       const img = new Image();
-      img.src = portraitMQ.matches ? `/hero/m/poster-m-0${i}.webp` : `/hero/poster-0${i}.webp`; img.alt = ''; img.decoding = 'async';
+      img.src = portraitMQ.matches ? `/hero/m/poster-m-0${i}.webp?v=${FRAMES_V.m}` : `/hero/poster-0${i}.webp`; img.alt = ''; img.decoding = 'async';
       if (i === 1) img.style.opacity = '1';
       box.appendChild(img);
     }
