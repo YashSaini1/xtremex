@@ -84,12 +84,16 @@ export function initHeader() {
   const num = document.getElementById('secNum')!;
   const name = document.getElementById('secName')!;
   let last = scrollY;
+  // measure the hero's end only on refresh, never inside the scroll handler (avoids forced layout)
+  let heroEnd = 0;
+  const measure = () => { const s = document.getElementById('hero')!.parentElement!; heroEnd = s.offsetTop + s.offsetHeight - 80; };
+  ScrollTrigger.addEventListener('refresh', measure);
+  measure();
   ScrollTrigger.create({
     start: 0, end: 'max',
     onUpdate: () => {
       const y = scrollY;
-      const hero = document.getElementById('hero')!.parentElement!; // pin-spacer
-      const pastHero = y > hero.offsetTop + hero.offsetHeight - 80;
+      const pastHero = y > heroEnd;
       hdr.classList.toggle('is-solid', pastHero);
       hdr.classList.toggle('is-hidden', pastHero && y > last + 2);
       if (y < last - 2) hdr.classList.remove('is-hidden');

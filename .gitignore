@@ -1,4 +1,9 @@
 node_modules
 dist
 .DS_Store
+.claude/
 assets-src/hero.mp4
+assets-src/gen/
+assets-src/hero-keyframes/
+reference/
+*.zip

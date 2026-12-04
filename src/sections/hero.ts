@@ -9,6 +9,7 @@ export function initHero(): Promise<void> {
   const canvas = $<HTMLCanvasElement>('#heroCanvas');
   const gaugeFt = $('#gaugeFt'), gaugeTag = $('#gaugeTag'), gauge = $('#gauge');
   const time = $('#heroTime');
+  const hint = $('#hint');
   const usePosters = reduced || saveData;
   const mobile = isMobile();
 
@@ -37,16 +38,13 @@ export function initHero(): Promise<void> {
   } else {
     const count = mobile ? 600 : 1200;
     const dir = mobile ? 'm' : 'd';
-    // AVIF frames when the browser decodes them (tested on the real first frame), else WebP
-    let ext = 'webp';
-    player = new FramePlayer(canvas, { count, url: (i) => `/hero/${dir}/hero-${String(i).padStart(4, '0')}.${ext}`, maxCache: mobile ? 160 : 250 });
+    // WebP, not AVIF, for the scrubbed sequence: AVIF frames take ~8x longer to decode
+    // (≈43 ms vs ≈5 ms each), which made fast scrolling outrun the decoder.
+    player = new FramePlayer(canvas, { count, url: (i) => `/hero/${dir}/hero-${String(i).padStart(4, '0')}.webp`, maxBitmaps: mobile ? 60 : 90 });
     const FIRST = 60;
     player.onProgress = (n) => setLoad(n / FIRST);
-    const p = player;
-    ready = fetch(`/hero/${dir}/hero-0001.avif`)
-      .then((r) => r.blob()).then((b) => createImageBitmap(b)).then((bmp) => { bmp.close(); ext = 'avif'; })
-      .catch(() => {})
-      .then(() => p.start(FIRST));
+    ready = player.start(FIRST);
+    if (import.meta.env.DEV) (window as unknown as { __player: FramePlayer }).__player = player;
     gsap.ticker.add(() => player!.tick());
   }
   // never block more than ~1.5 s
@@ -89,12 +87,15 @@ export function initHero(): Promise<void> {
           const idx = Math.min(6, Math.floor(p * 7));
           hero.querySelectorAll<HTMLImageElement>('.hero__posters img').forEach((img, i) => gsap.to(img, { opacity: i === idx ? 1 : 0, duration: 0.6, overwrite: true }));
         }
-        const secs = p * 50;
-        time.textContent = `00:${String(Math.floor(secs)).padStart(2, '0')} / 00:50`;
-        gaugeFt.textContent = Math.round(proxy.depth).toLocaleString('en-US');
-        gauge.classList.toggle('is-td', proxy.depth >= 4974);
-        gaugeTag.textContent = proxy.depth >= 4974 ? 'TD' : proxy.depth > 2000 ? 'ROTARY' : proxy.depth > 0 ? 'COIL PRE-COLLAR' : '';
-        $('#hint').style.opacity = p > 0.02 ? '0' : '1';
+        // only touch the DOM when a value actually changes
+        const set = (el: HTMLElement, v: string) => { if (el.textContent !== v) el.textContent = v; };
+        set(time, `00:${String(Math.floor(p * 50)).padStart(2, '0')} / 00:50`);
+        set(gaugeFt, Math.round(proxy.depth).toLocaleString('en-US'));
+        set(gaugeTag, proxy.depth >= 4974 ? 'TD' : proxy.depth > 2000 ? 'ROTARY' : proxy.depth > 0 ? 'COIL PRE-COLLAR' : '');
+        const td = proxy.depth >= 4974;
+        if (gauge.classList.contains('is-td') !== td) gauge.classList.toggle('is-td', td);
+        const hintOp = p > 0.02 ? '0' : '1';
+        if (hint.style.opacity !== hintOp) hint.style.opacity = hintOp;
       },
     },
   });
