@@ -8,8 +8,10 @@ SRC=assets-src/hero.mp4
 rm -f public/hero/d/*.webp public/hero/m/*.webp
 # Desktop: all 1200 frames, 1280w (never upscale)
 "$FF" -hide_banner -loglevel error -i "$SRC" -vf "scale='min(1280,iw)':-2:flags=lanczos" -c:v libwebp -quality 72 -compression_level 4 -start_number 1 public/hero/d/hero-%04d.webp
-# Mobile: every 2nd frame, 720w
-"$FF" -hide_banner -loglevel error -i "$SRC" -vf "select='not(mod(n\,2))',scale=720:-2:flags=lanczos" -fps_mode vfr -c:v libwebp -quality 70 -start_number 1 public/hero/m/hero-%04d.webp
+# Mobile: every 2nd frame, a centre square at the film's full 720 px height.
+# A portrait phone only ever shows the centre of the frame; scaling the whole film down to
+# 720x405 left that centre strip ~190 px wide and stretched ~4x, which looked blurry.
+"$FF" -hide_banner -loglevel error -i "$SRC" -vf "select='not(mod(n\,2))',crop='min(iw,ih)':'min(iw,ih)'" -fps_mode vfr -c:v libwebp -quality 76 -compression_level 4 -start_number 1 public/hero/m/hero-%04d.webp
 # Chapter posters (mid-chapter times)
 i=1
 for t in 2 7 13 18.5 25.5 35.5 47; do
