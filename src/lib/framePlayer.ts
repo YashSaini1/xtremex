@@ -9,6 +9,9 @@ export interface FramePlayerOpts {
   url: (i: number) => string; // i is 1-based
   maxBitmaps?: number;
   skeletonStep?: number;
+  /** Parallel downloads. Each frame is latency-bound (~0.4 s to first byte on a CDN), so over
+   *  HTTP/2 throughput scales with this number: 6 ≈ 12 frames/s, 24 ≈ 24, 48 ≈ 53 on Netlify. */
+  parallel?: number;
 }
 
 export class FramePlayer {
@@ -32,11 +35,13 @@ export class FramePlayer {
   private w = 0;
   private h = 0;
   private maxBitmaps: number;
+  private parallel: number;
 
   constructor(private canvas: HTMLCanvasElement, private opts: FramePlayerOpts) {
     this.count = opts.count;
     this.blobs = new Array(this.count);
     this.maxBitmaps = opts.maxBitmaps ?? 90;
+    this.parallel = opts.parallel ?? 32;
     this.ctx = canvas.getContext('2d', { alpha: false })!;
     this.ctx.imageSmoothingQuality = 'high';
     this.resize();
@@ -52,14 +57,15 @@ export class FramePlayer {
     this.drawn = -1;
   }
 
-  /** Fetch the first `first` frames (resolves when they are decoded) plus a sparse skeleton. */
+  /** Fetch the first `first` frames (resolves when they are in) and queue coarse-to-fine passes
+   *  over the whole film (every 24th, then 6th, then 2nd frame), so a fast scroll anywhere always
+   *  finds a frame close by. Frames near the playhead jump this queue (see pumpFetch). */
   start(first = 60): Promise<void> {
-    const step = this.opts.skeletonStep ?? 24;
     const head: number[] = [];
     for (let i = 0; i < Math.min(first, this.count); i++) head.push(i);
-    const skel: number[] = [];
-    for (let i = first; i < this.count; i += step) skel.push(i);
-    this.fetchQueue.push(...head, ...skel);
+    const passes: number[] = [];
+    for (const step of [this.opts.skeletonStep ?? 24, 6, 2]) for (let i = first; i < this.count; i += step) passes.push(i);
+    this.fetchQueue.push(...head, ...passes);
     this.pumpFetch();
     return new Promise((res) => {
       const check = () => {
@@ -73,9 +79,13 @@ export class FramePlayer {
 
   /* ---------- network ---------- */
   private pumpFetch() {
-    while (this.fetchActive < 6) {
-      let i = this.fetchQueue.shift();
-      while (i !== undefined && (this.blobs[i] || this.fetching.has(i))) i = this.fetchQueue.shift();
+    while (this.fetchActive < this.parallel) {
+      // 1) whatever is just ahead of the playhead, 2) the coarse-to-fine passes, 3) anything left
+      let i = this.urgentMissingBlob();
+      if (i === undefined) {
+        i = this.fetchQueue.shift();
+        while (i !== undefined && (this.blobs[i] || this.fetching.has(i))) i = this.fetchQueue.shift();
+      }
       if (i === undefined) i = this.nextMissingBlob();
       if (i === undefined) return;
       this.fetchOne(i);
@@ -99,6 +109,18 @@ export class FramePlayer {
         this.fetchActive--;
         this.pumpFetch();
       });
+  }
+
+  /** Missing frame within ~2.5 s of film ahead (or 0.5 s behind) of the playhead. */
+  private urgentMissingBlob(): number | undefined {
+    if (this.loadedCount < 30) return undefined; // let the opening frames land first
+    const c = Math.round(this.target);
+    for (let d = 0; d <= 60; d++) {
+      const cands = [c + d * this.dir];
+      if (d <= 12) cands.push(c - d * this.dir);
+      for (const i of cands) if (i >= 0 && i < this.count && !this.blobs[i] && !this.fetching.has(i)) return i;
+    }
+    return undefined;
   }
 
   /** Nearest frame without bytes, looking further ahead in the scroll direction. */
