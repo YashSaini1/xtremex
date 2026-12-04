@@ -1,0 +1,70 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/inter-tight';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import './tokens.css';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--ink-0);
+  color: var(--bone);
+  font-family: var(--f-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.nf {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 40px var(--gut);
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(22, 185, 204, 0.06) 0%, transparent 60%),
+    var(--ink-0);
+}
+
+.nf__frame {
+  width: min(560px, 100%);
+  padding: clamp(28px, 5vw, 48px);
+  background: var(--ink-1);
+  border: 1px solid var(--rule-d);
+  border-top: 2px solid var(--teal);
+}
+
+.nf__code {
+  margin: 0 0 18px;
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute-d);
+}
+
+.nf__code span {
+  color: var(--teal);
+}
+
+.nf__title {
+  margin: 0 0 14px;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  text-transform: uppercase;
+  font-size: clamp(34px, 5.4vw, 60px);
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+}
+
+.nf__desc {
+  margin: 0;
+  font-size: clamp(16px, 1.1vw, 18px);
+  line-height: 1.55;
+  color: var(--mute-d);
+  max-width: 44ch;
+}
