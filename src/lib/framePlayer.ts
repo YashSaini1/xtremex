@@ -34,6 +34,8 @@ export class FramePlayer {
   private lastTarget = 0;
   private w = 0;
   private h = 0;
+  private fw = 0; // frame size, learned from the first decoded frame
+  private fh = 0;
   private maxBitmaps: number;
   private parallel: number;
   private gen = 0; // bumped by setSource so stale fetches/decodes are dropped
@@ -45,17 +47,24 @@ export class FramePlayer {
     this.maxBitmaps = opts.maxBitmaps ?? 90;
     this.parallel = opts.parallel ?? 32;
     this.ctx = canvas.getContext('2d', { alpha: false })!;
-    this.ctx.imageSmoothingQuality = 'high';
+    this.ctx.imageSmoothingQuality = 'medium';
     this.resize();
     let t = 0;
     addEventListener('resize', () => { clearTimeout(t); t = window.setTimeout(() => this.resize(), 120); });
   }
 
+  /** Size the backing store to the frame's own pixels, never more. A 720p frame stretched
+   *  onto a 2400 px canvas with 2D smoothing cost 30–70 ms per draw on a 125–150 % laptop
+   *  screen (visible stutter); drawn 1:1 it costs ~0.3 ms and CSS scales the canvas on the GPU.
+   *  The film has no more detail than its own pixels, so nothing is lost. */
   resize() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     const r = this.canvas.getBoundingClientRect();
-    this.w = this.canvas.width = Math.round(r.width * dpr);
-    this.h = this.canvas.height = Math.round(r.height * dpr);
+    let k = dpr; // backing pixels per CSS pixel
+    if (this.fw && r.width && r.height) k = Math.min(dpr, 1 / Math.max(r.width / this.fw, r.height / this.fh));
+    this.w = this.canvas.width = Math.max(1, Math.round(r.width * k));
+    this.h = this.canvas.height = Math.max(1, Math.round(r.height * k));
+    this.ctx.imageSmoothingQuality = 'medium'; // resizing resets context state
     this.drawn = -1;
   }
 
@@ -244,6 +253,7 @@ export class FramePlayer {
   }
 
   private draw(bmp: ImageBitmap) {
+    if (bmp.width !== this.fw || bmp.height !== this.fh) { this.fw = bmp.width; this.fh = bmp.height; this.resize(); }
     const s = Math.max(this.w / bmp.width, this.h / bmp.height);
     const dw = bmp.width * s, dh = bmp.height * s;
     this.ctx.drawImage(bmp, (this.w - dw) / 2, (this.h - dh) / 2, dw, dh);

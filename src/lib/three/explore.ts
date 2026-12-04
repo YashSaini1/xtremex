@@ -65,12 +65,17 @@ export function initExplore(canvas: HTMLCanvasElement, onHover: (part: string | 
   let radius = 52, radiusTarget = 52, height = 14, heightTarget = 14;
   let yaw = 0.7, yawVel = 0, dragYaw = 0;
   let scrollP = 0, explode = 0;
+  let fit = 1; // pull the camera back on narrow (portrait) stages so the whole rig fits across
   let focusPart: string | null = null;
   let hoverPart: string | null = null;
 
   const resize = () => {
     const r = canvas.getBoundingClientRect(); if (!r.width) return;
     R.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix();
+    fit = Math.max(1, 0.95 / cam.aspect);
+    // wide screens: the heading and part list sit on the left, so shift the stage right to keep them off the model
+    if (cam.aspect > 1.2) cam.setViewOffset(r.width, r.height, -r.width * 0.14, 0, r.width, r.height);
+    else cam.clearViewOffset();
   };
   resize(); addEventListener('resize', resize);
 
@@ -110,9 +115,11 @@ export function initExplore(canvas: HTMLCanvasElement, onHover: (part: string | 
     if (focusPart) {
       const a = xmr.anchors[focusPart].clone().add(xmr.parts[focusPart].userData.ex.clone().multiplyScalar(explode));
       xmr.rig.localToWorld(tmp.copy(a));
-      lookTarget.copy(tmp); radiusTarget = 22; heightTarget = tmp.y + 2;
+      lookTarget.copy(tmp); radiusTarget = 22 * Math.min(fit, 1.5); heightTarget = tmp.y + 2;
+      // portrait: the fact card covers the bottom of the stage, so aim below the part to lift it into view
+      if (fit > 1) lookTarget.y -= radiusTarget * 0.12;
     } else {
-      lookTarget.set(0, 7.5 + explode * 2, 0); radiusTarget = 52 + explode * 8; heightTarget = 12 + explode * 4;
+      lookTarget.set(0, 7.5 + explode * 2, 0); radiusTarget = (52 + explode * 8) * fit; heightTarget = 12 + explode * 4;
     }
     look.lerp(lookTarget, 0.06); radius += (radiusTarget - radius) * 0.06; height += (heightTarget - height) * 0.06;
     cam.position.set(look.x + Math.sin(yaw) * radius, height, look.z + Math.cos(yaw) * radius);

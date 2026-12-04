@@ -115,7 +115,19 @@
 .partcard p:not(.label) { font-size: 15px; color: var(--mute-d); }
 .partcard__x { font-size: 10px; color: var(--mute-d); }
 .explore__note { position: absolute; left: calc(var(--gut) + 40px); bottom: 22px; font-size: 10px; color: var(--mute-d); z-index: 2; }
-@media (max-width: 767px) { .explore__ui { left: var(--gut); } .parts { width: auto; display: flex; flex-wrap: wrap; gap: 0 14px; border: 0; } .parts button { width: auto; border: 0; padding: 6px 0; font-size: 14px; } .parts button span { display: none; } .partcard { bottom: 50px; } .explore__note { left: var(--gut); } }
+@media (max-width: 767px) {
+  /* stack: copy + part list on top, the 3D stage in the space below, so text never sits on the model */
+  .explore__pin { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100svh; }
+  .explore__ui { position: relative; left: auto; top: auto; grid-row: 1; grid-column: 1; padding: calc(var(--hdr-h) + 12px) var(--gut) 10px; background: linear-gradient(var(--ink-0) 70%, rgba(7, 8, 10, 0)); }
+  .explore__ui .display-l { margin-bottom: 14px; }
+  .explore__gl, .explore__hot, .explore__fallback { position: relative; inset: auto; grid-row: 2; grid-column: 1; width: 100%; height: 100%; }
+  .parts { width: auto; display: flex; flex-wrap: wrap; gap: 2px 8px; border: 0; pointer-events: auto; }
+  .parts button { width: auto; border: 1px solid var(--rule-d); padding: 7px 11px; font-size: 13px; }
+  .parts button span { display: none; }
+  .explore__hint { margin-top: 10px; }
+  .partcard { bottom: 44px; left: var(--gut); right: var(--gut); width: auto; }
+  .explore__note { left: var(--gut); bottom: 14px; }
+}
 
 /* ============ 5.5 INTEL ============ */
 .intel { padding: 16vh 0; overflow: hidden; background: var(--ink-0); }

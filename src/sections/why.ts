@@ -4,8 +4,8 @@ import { gsap, SplitText, reduced } from '../lib/env';
 export function initWhy() {
   const sec = document.getElementById('why')!;
   const man = document.getElementById('manifesto')!;
-  // clip-path wipe in from the dimmed hero
-  if (!reduced) gsap.fromTo(sec, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top top', scrub: true } });
+  // No clip-path wipe here: an inset in % of this (several-screens-tall) section kept it hidden
+  // for a whole screen of scrolling after the hero, which read as a black gap.
 
   const split = SplitText.create(man, { type: 'words', wordsClass: 'w' });
   const teal = man.querySelectorAll('em .w');

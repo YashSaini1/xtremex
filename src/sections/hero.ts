@@ -16,8 +16,11 @@ export function initHero(): Promise<void> {
   // else gets the 16:9 one. Re-checked on rotation.
   const portraitMQ = matchMedia('(max-width: 767px) and (orientation: portrait)');
   const pad = (i: number) => String(i).padStart(4, '0');
+  // Bump when a frame set is replaced under the same file names: frames are cached for 30 days
+  // (public/_headers), so without a new URL phones keep showing the old frames.
+  const FRAMES_V = { m: 2 }; // desktop frames are unchanged, so their URLs stay unversioned
   const frameSet = (portrait: boolean) => portrait
-    ? { count: 600, url: (i: number) => `/hero/m/hero-${pad(i)}.webp`, max: 60 }
+    ? { count: 600, url: (i: number) => `/hero/m/hero-${pad(i)}.webp?v=${FRAMES_V.m}`, max: 60 }
     : { count: 1200, url: (i: number) => `/hero/d/hero-${pad(i)}.webp`, max: 90 };
 
   /* ---------- loader ---------- */
@@ -148,7 +151,7 @@ export function initHero(): Promise<void> {
     .to('.ch7', { autoAlpha: 1, duration: 0.001 }, 0.86)
     .from(s7.lines, { yPercent: 110, duration: 0.04, stagger: 0.01 }, 0.86)
     .fromTo('.ch7 h2', { '--stretch': '100%' }, { '--stretch': '125%', duration: 0.06 }, 0.86)
-    .to('#heroDim', { opacity: 1, duration: 0.06 }, 0.94)
+    .to('#heroDim', { opacity: 0.75, duration: 0.06 }, 0.94) // not to full black: the next section rises over a faint film
     .to('.ch7, .hint, .hero__time', { autoAlpha: 0, duration: 0.03 }, 0.97);
 
   /* ---------- ambient audio (off by default) ---------- */

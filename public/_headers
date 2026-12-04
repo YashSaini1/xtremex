@@ -7,7 +7,8 @@
   Cache-Control: public, max-age=31536000, immutable
 
 # Hero frames, posters, images and loops: cache for 30 days, then refresh in the background.
-# If you regenerate frames under the same names, visitors may see old ones for up to 30 days.
+# If you regenerate frames under the same names, bump FRAMES_V in src/sections/hero.ts so
+# visitors fetch the new ones instead of their 30-day cached copies.
 /hero/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
