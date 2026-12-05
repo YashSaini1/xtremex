@@ -14,7 +14,7 @@ export function initWhy() {
     const tl = gsap.timeline({ scrollTrigger: { trigger: sec.querySelector('.why__pin'), start: 'top top', end: '+=150%', pin: true, scrub: true } });
     tl.to(split.words, { opacity: 1, stagger: 0.1, duration: 0.4, ease: 'none' })
       .to(teal, { color: '#16B9CC', stagger: 0.1, duration: 0.3 }, '>-0.6');
-    gsap.to(sec.querySelector('.why__bg img'), { yPercent: 8, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo(sec.querySelector('.why__bg img'), { yPercent: -3 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
   }
   gsap.from(sec.querySelectorAll('.stat'), { y: 60, autoAlpha: 0, duration: 0.8, stagger: 0.06, ease: 'xtx', scrollTrigger: { trigger: sec.querySelector('.stats'), start: 'top 85%', once: true } });
 }
