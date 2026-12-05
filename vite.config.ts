@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, readFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin, type ViteDevServer } from 'vite';
@@ -6,6 +6,19 @@ import { defineConfig, type Plugin, type ViteDevServer } from 'vite';
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
 const notFoundHtmlPath = resolve(rootDir, 'index.html');
 const x101HtmlPath = resolve(rootDir, 'x101/index.html');
+
+const RESERVED_DIRS = new Set([
+  'assets',
+  'assets-src',
+  'dist',
+  'hero',
+  'media',
+  'node_modules',
+  'public',
+  'reference',
+  'scripts',
+  'src',
+]);
 
 function splitUrl(url = '/') {
   const q = url.indexOf('?');
@@ -18,6 +31,23 @@ function splitUrl(url = '/') {
     // keep rawPath if malformed percent-encoding
   }
   return { pathname, search };
+}
+
+function matchFolderPage(baseDir: string, pathname: string) {
+  const m = pathname.match(/^\/([a-zA-Z0-9_-]+)(?:(\/)(?:index\.html)?)?$/);
+  if (!m) return null;
+  const folder = m[1];
+  if (RESERVED_DIRS.has(folder) || folder.startsWith('.')) return null;
+  const indexPath = resolve(baseDir, folder, 'index.html');
+  if (!existsSync(indexPath)) return null;
+  return { folder, hasSlash: m[2] === '/', indexPath };
+}
+
+function listStaticPageDirs() {
+  return readdirSync(rootDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && d.name !== 'x101' && !RESERVED_DIRS.has(d.name) && !d.name.startsWith('.'))
+    .map((d) => d.name)
+    .filter((name) => existsSync(resolve(rootDir, name, 'index.html')));
 }
 
 function wantsHtml(headers: Record<string, string | string[] | undefined>, pathname: string) {
@@ -60,9 +90,24 @@ function x101RoutePlugin(): Plugin {
         if (req.method !== 'GET' && req.method !== 'HEAD') return next();
         const { pathname, search } = splitUrl(req.url);
 
-        if (pathname === '/x101' || pathname === '/x101/') {
-          req.url = `/x101/index.html${search}`;
-          return next();
+        const page = matchFolderPage(rootDir, pathname);
+        if (page) {
+          if (page.folder === 'x101') {
+            req.url = `/x101/index.html${search}`;
+            return next();
+          }
+          // Static folder sites use relative "assets/..." paths, so redirect /<dir> -> /<dir>/
+          if (!page.hasSlash) {
+            res.statusCode = 302;
+            res.setHeader('Location', `/${page.folder}/${search}`);
+            res.end();
+            return;
+          }
+          const html = readFileSync(page.indexPath);
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.end(req.method === 'HEAD' ? undefined : html);
+          return;
         }
 
         if (pathname === '/' || pathname === '/index.html' || pathname === '/404.html') {
@@ -113,8 +158,15 @@ function x101RoutePlugin(): Plugin {
         if (req.method !== 'GET' && req.method !== 'HEAD') return next();
         const { pathname, search } = splitUrl(req.url);
 
-        if (pathname === '/x101' || pathname === '/x101/') {
-          req.url = `/x101/index.html${search}`;
+        const page = matchFolderPage(outDir, pathname);
+        if (page) {
+          if (page.folder !== 'x101' && !page.hasSlash) {
+            res.statusCode = 302;
+            res.setHeader('Location', `/${page.folder}/${search}`);
+            res.end();
+            return;
+          }
+          req.url = `/${page.folder}/index.html${search}`;
           return next();
         }
 
@@ -142,6 +194,17 @@ function x101RoutePlugin(): Plugin {
       const distIndex = resolve(outDir, 'index.html');
       const dist404 = resolve(outDir, '404.html');
       if (existsSync(distIndex)) copyFileSync(distIndex, dist404);
+
+      for (const dir of listStaticPageDirs()) {
+        const src = resolve(rootDir, dir);
+        const dst = resolve(outDir, dir);
+        const skipDocs = resolve(src, 'docs');
+        const skipServe = resolve(src, 'serve.js');
+        cpSync(src, dst, {
+          recursive: true,
+          filter: (p) => p !== skipDocs && p !== skipServe,
+        });
+      }
     },
   };
 }
