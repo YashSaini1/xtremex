@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XtremeX: The fastest way to the orebody</title>
+<meta name="description" content="XtremeX builds the hybrid coiled-tubing drilling platform for critical-mineral exploration. Deeper. Faster. Greener. Safer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#080d10; --ink-2:#0d1519; --ink-3:#131d22;
+  --bone:#f2ede3; --bone-2:#d9d3c7;
+  --mute:rgba(242,237,227,.62); --faint:rgba(242,237,227,.38);
+  --line:rgba(242,237,227,.12); --line-2:rgba(242,237,227,.22);
+  --teal:#5fc6cf; --teal-deep:#0f5a6c; --ochre:#c8a46c;
+  --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans:"Geist", system-ui, -apple-system, sans-serif;
+  --mono:"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gut:clamp(20px,4vw,64px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--bone);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--sans);font-size:16px;line-height:1.6;background:var(--ink);overflow-x:hidden}
+img,video,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+em{font-style:italic}
+::selection{background:var(--teal);color:var(--ink)}
+
+/* ---------- type ---------- */
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--line-2)}
+.serif{font-family:var(--serif);font-weight:400}
+.h1{font-family:var(--serif);font-weight:400;font-size:clamp(58px,9.2vw,156px);line-height:.92;letter-spacing:-.025em}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(42px,5.8vw,96px);line-height:.98;letter-spacing:-.02em}
+.h3{font-family:var(--sans);font-weight:300;font-size:clamp(22px,2vw,30px);line-height:1.2;letter-spacing:-.01em}
+.h1 em,.h2 em{color:var(--bone-2)}
+.lede{font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:var(--mute);font-weight:300;max-width:34em}
+.note{font-size:12px;line-height:1.55;color:var(--faint);max-width:70em}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:46px;padding:0 22px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease),transform .4s var(--ease)}
+.btn .arr{width:14px;height:14px;transition:transform .4s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-solid{background:var(--bone);color:var(--ink)}
+.btn-solid:hover{background:var(--teal)}
+.btn-ghost{border:1px solid var(--line-2);color:var(--bone)}
+.btn-ghost:hover{border-color:var(--bone)}
+
+/* ---------- loader ---------- */
+.loader{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;transition:opacity .9s var(--ease),visibility .9s}
+.loader.done{opacity:0;visibility:hidden}
+.loader .ld{display:flex;flex-direction:column;align-items:center;gap:18px}
+.loader .ld-num{font-family:var(--serif);font-size:clamp(64px,10vw,140px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.loader .ld-bar{width:180px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.loader .ld-bar i{position:absolute;inset:0;background:var(--teal);transform-origin:left;transform:scaleX(0)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px var(--gut);transition:background .5s var(--ease),padding .5s var(--ease),border-color .5s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(8,13,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:14px;padding-bottom:14px;border-color:var(--line)}
+.nav .logo img,.ft .brand img{height:22px;width:auto;filter:brightness(0) invert(.95) sepia(.12)}
+.nav ul{display:flex;gap:34px;list-style:none}
+.nav ul a{font-size:13px;color:var(--mute);transition:color .3s;position:relative}
+.nav ul a:hover{color:var(--bone)}
+.nav .btn{min-height:38px;padding:0 18px;font-size:11px}
+.nav .menu{display:none;background:none;border:1px solid var(--line-2);color:var(--bone);border-radius:999px;height:38px;padding:0 16px;font-family:var(--mono);font-size:11px;letter-spacing:.14em}
+
+/* ---------- depth gauge ---------- */
+.gauge{position:fixed;left:calc(var(--gut) - 6px);top:50%;transform:translateY(-50%);z-index:40;display:flex;align-items:center;gap:14px;pointer-events:none;mix-blend-mode:difference}
+.gauge .rail{width:1px;height:34vh;background:rgba(255,255,255,.25);position:relative}
+.gauge .rail i{position:absolute;left:-3px;width:7px;height:1px;background:#fff}
+.gauge .ticks{position:absolute;inset:0}
+.gauge .ticks b{position:absolute;left:-2px;width:5px;height:1px;background:rgba(255,255,255,.4)}
+.gauge .read{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#fff;writing-mode:vertical-rl;transform:rotate(180deg)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;align-items:flex-end}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75) contrast(1.05) brightness(.82)}
+.hero .shade{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(8,13,16,.55) 0%,rgba(8,13,16,0) 28%,rgba(8,13,16,0) 45%,rgba(8,13,16,.88) 86%,var(--ink) 100%),
+  radial-gradient(120% 80% at 10% 100%,rgba(8,13,16,.75),transparent 60%)}
+.hero .grain{position:absolute;inset:-50%;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-5%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(0,0)}}
+.hero-inner{position:relative;width:100%;padding:0 var(--gut) clamp(36px,6vh,72px) calc(var(--gut) + 44px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+.hero .eyebrow{margin-bottom:28px;color:var(--mute)}
+.hero .eyebrow .live{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(95,198,207,.6);animation:pulse 2s infinite}
+.hero .eyebrow::before{display:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,198,207,.55)}70%{box-shadow:0 0 0 10px rgba(95,198,207,0)}100%{box-shadow:0 0 0 0 rgba(95,198,207,0)}}
+.hero .h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero .h1 .ln>span{display:inline-block;transform:translateY(105%)}
+.hero .sub{margin-top:30px;display:flex;gap:44px;align-items:flex-end;flex-wrap:wrap}
+.hero .sub .lede{max-width:30em}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
+.hero .side .k{font-family:var(--serif);font-size:44px;line-height:1}
+.hero .side .mono{color:var(--faint)}
+.hero .cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--faint)}
+.hero .cue i{width:1px;height:38px;background:linear-gradient(var(--bone),transparent);animation:cue 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.fade-up{opacity:0;transform:translateY(24px)}
+
+/* ---------- generic section ---------- */
+section{position:relative}
+.wrap{padding-left:calc(var(--gut) + 44px);padding-right:var(--gut)}
+.sec{padding-top:clamp(110px,16vh,200px);padding-bottom:clamp(110px,16vh,200px)}
+.rule{height:1px;background:var(--line);margin:0 var(--gut) 0 calc(var(--gut) + 44px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(56px,8vh,96px)}
+.sec-head .eyebrow{margin-bottom:26px}
+.reveal-line{display:block;overflow:hidden}
+.reveal-line>span{display:inline-block}
+
+/* ---------- manifesto ---------- */
+.manifesto{min-height:170vh}
+.manifesto .stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}
+.manifesto p{font-family:var(--serif);font-size:clamp(34px,4.6vw,76px);line-height:1.08;letter-spacing:-.015em;max-width:15.5em}
+.manifesto p .w{opacity:.14;transition:opacity .25s linear}
+.manifesto p em{font-style:italic}
+.manifesto .eyebrow{margin-bottom:40px}
+
+/* ---------- problem ---------- */
+.problem .big{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,120px);align-items:start}
+.problem .years{font-family:var(--serif);font-size:clamp(120px,19vw,330px);line-height:.8;letter-spacing:-.05em}
+.problem .years small{display:block;font-family:var(--sans);font-size:clamp(16px,1.3vw,19px);letter-spacing:0;line-height:1.5;color:var(--mute);font-weight:300;margin-top:28px;max-width:22em}
+.facts{border-top:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.fact b{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1;letter-spacing:-.02em}
+.fact p{color:var(--mute);font-weight:300}
+.fact sup,.note sup{font-size:9px;color:var(--faint)}
+.stalled{margin-top:clamp(80px,12vh,140px);border:1px solid var(--line);border-radius:4px;padding:clamp(24px,3vw,44px)}
+.stalled-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.stalled-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,36px);line-height:1.1}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:22px}
+.bar .lbl{font-size:14px;color:var(--mute)}
+.bar .track{position:relative;height:34px}
+.bar .track .band{position:absolute;top:-8px;bottom:-8px;left:calc(17/50*100%);width:calc(3/50*100%);background:rgba(95,198,207,.08);border-left:1px dashed rgba(95,198,207,.35);border-right:1px dashed rgba(95,198,207,.35)}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--ink-3),#22343b);border:1px solid var(--line-2);border-radius:2px;width:0;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--mute);white-space:nowrap;overflow:hidden}
+.bar .fill b{font-family:var(--serif);font-weight:400;font-size:20px;letter-spacing:0;color:var(--bone)}
+.axis{display:grid;grid-template-columns:170px 1fr;gap:22px;margin-top:14px}
+.axis div{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.1em}
+
+/* ---------- descent (webgl) ---------- */
+.descent{height:520vh;background:var(--ink)}
+.descent .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.descent canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.descent .vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 60% 50%,transparent 40%,rgba(8,13,16,.85) 100%),linear-gradient(180deg,var(--ink) 0%,transparent 14%,transparent 86%,var(--ink) 100%)}
+.descent .hud{position:absolute;inset:0;pointer-events:none;padding:clamp(90px,13vh,130px) var(--gut) clamp(40px,7vh,72px) calc(var(--gut) + 44px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto}
+.descent .title .eyebrow{margin-bottom:22px}
+.descent .title h2{max-width:9em}
+.descent .counter{grid-column:1;grid-row:3;align-self:end}
+.descent .counter .n{font-family:var(--serif);font-size:clamp(84px,12vw,200px);line-height:.85;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.descent .counter .n small{font-size:.28em;letter-spacing:0;color:var(--mute);margin-left:.2em}
+.descent .counter .mono{color:var(--faint);margin-top:14px}
+.descent .legend{grid-column:2;grid-row:1;justify-self:end;display:grid;gap:10px;text-align:right}
+.descent .legend span{display:flex;align-items:center;gap:10px;justify-content:flex-end;color:var(--mute)}
+.descent .legend i{width:24px;height:2px;background:var(--teal)}
+.descent .legend i.off{background:repeating-linear-gradient(90deg,var(--bone-2) 0 4px,transparent 4px 8px);opacity:.6}
+.milestones{grid-column:2;grid-row:3;justify-self:end;align-self:end;position:relative;width:min(380px,100%);height:180px}
+.ms{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease);border-top:1px solid var(--line-2);padding-top:18px}
+.ms.on{opacity:1;transform:none}
+.ms .mono{color:var(--teal);margin-bottom:10px}
+.ms h4{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,36px);line-height:1.08;margin-bottom:10px}
+.ms p{color:var(--mute);font-size:14px;font-weight:300}
+
+/* ---------- results ---------- */
+.results{background:linear-gradient(180deg,var(--ink),var(--ink-2) 30%,var(--ink-2) 70%,var(--ink))}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:40px 26px 36px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px;min-height:250px}
+.stat+.stat{padding-left:26px}
+.stat:last-child{border-right:0}
+.stat .v{font-family:var(--serif);font-size:clamp(48px,5vw,84px);line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.stat .v small{font-size:.38em;letter-spacing:0;color:var(--mute);margin-left:.15em}
+.stat .k{font-size:15px;line-height:1.45;color:var(--bone);margin-top:auto}
+.stat .d{font-size:13px;color:var(--faint);font-weight:300}
+.race{margin-top:clamp(80px,12vh,130px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,110px);align-items:start}
+.race h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,48px);line-height:1.04;margin:22px 0 18px}
+.lanes{display:grid;gap:22px}
+.lane .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:16px}
+.lane .top span{font-size:14px;color:var(--mute)}
+.lane .top b{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1}
+.lane .top b small{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.1em;margin-left:8px}
+.lane .tr{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.lane .tr i{display:block;height:100%;width:0;background:var(--bone-2);border-radius:3px}
+.lane.x .tr i{background:linear-gradient(90deg,var(--teal-deep),var(--teal))}
+.lane.x .top span{color:var(--bone)}
+
+/* ---------- rig (horizontal) ---------- */
+.rig{height:500vh}
+.rig .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.rig .track{display:flex;gap:clamp(20px,2.4vw,40px);padding-left:calc(var(--gut) + 44px);will-change:transform}
+.panel{flex:0 0 auto;width:min(31vw,520px);display:flex;flex-direction:column;gap:22px}
+.panel.intro{width:min(36vw,600px);justify-content:center;padding-right:clamp(20px,4vw,60px)}
+.panel.intro .eyebrow{margin-bottom:24px}
+.panel.intro .lede{margin-top:26px}
+.panel figure{position:relative;height:min(52vh,560px);overflow:hidden;border-radius:4px;background:var(--ink-3)}
+.panel figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);filter:saturate(.8) brightness(.9);transition:filter .6s}
+.panel figure figcaption{position:absolute;left:16px;top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--bone);background:rgba(8,13,16,.55);padding:6px 10px;border-radius:2px;backdrop-filter:blur(6px)}
+.panel h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.4vw,38px);line-height:1.05}
+.panel p{color:var(--mute);font-weight:300;font-size:15px;max-width:30em}
+.panel .spec{display:flex;gap:26px;border-top:1px solid var(--line);padding-top:16px}
+.panel .spec div{display:flex;flex-direction:column;gap:4px}
+.panel .spec b{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1}
+.panel .spec span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+.rig .prog{position:absolute;left:calc(var(--gut) + 44px);right:var(--gut);bottom:clamp(28px,5vh,52px);height:1px;background:var(--line)}
+.rig .prog i{position:absolute;left:0;top:0;bottom:0;background:var(--bone);width:0}
+
+/* ---------- intelligence ---------- */
+.intel .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,110px);align-items:center}
+.verbs{margin-top:44px;border-top:1px solid var(--line)}
+.verb{display:grid;grid-template-columns:56px 140px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.verb .mono{color:var(--faint)}
+.verb b{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1}
+.verb p{color:var(--mute);font-size:14px;font-weight:300}
+.console{background:linear-gradient(180deg,#0e171b,#0a1114);border:1px solid var(--line-2);border-radius:10px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.8),0 0 0 1px rgba(95,198,207,.05) inset}
+.console .bar-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.console .bar-top .live{color:var(--teal);display:flex;align-items:center;gap:8px}
+.console .bar-top .live i{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.tile{padding:18px;border-right:1px solid var(--line)}
+.tile:last-child{border-right:0}
+.tile .mono{font-size:9.5px;color:var(--faint)}
+.tile b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(30px,2.6vw,42px);line-height:1;margin-top:10px;font-variant-numeric:tabular-nums}
+.tile b small{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.08em;margin-left:6px}
+.tile.warn b{color:#f0b37e}
+.spark{padding:14px 18px 6px;border-bottom:1px solid var(--line)}
+.spark canvas{width:100%;height:120px}
+.spark .mono{display:flex;justify-content:space-between;color:var(--faint);font-size:9.5px;margin-bottom:6px}
+.alert{padding:18px}
+.alert .tag{display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#f0b37e;border:1px solid rgba(240,179,126,.35);padding:5px 9px;border-radius:2px}
+.alert h5{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;margin:14px 0 14px}
+.alert ol{list-style:none;display:grid;gap:8px}
+.alert li{display:grid;grid-template-columns:24px 1fr auto;gap:10px;font-size:13.5px;color:var(--mute);padding:10px 12px;border:1px solid var(--line);border-radius:4px;align-items:center}
+.alert li b{font-family:var(--mono);font-weight:400;font-size:11px;color:var(--faint)}
+.alert li span.s{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--teal)}
+.console .foot{padding:12px 18px;border-top:1px solid var(--line);font-size:11px;color:var(--faint)}
+
+/* ---------- footprint ---------- */
+.footprint .cmp{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr);border-top:1px solid var(--line)}
+.cmp .hd{padding:20px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.cmp .hd.r{color:var(--teal)}
+.cmp .row{display:contents}
+.cmp .c{padding:26px 0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:18px}
+.cmp .c b{font-family:var(--serif);font-weight:400;font-size:clamp(54px,6vw,96px);line-height:.85;letter-spacing:-.03em;min-width:1.4em;font-variant-numeric:tabular-nums}
+.cmp .c span{color:var(--mute);font-weight:300}
+.cmp .c.l b{color:var(--faint)}
+.cmp .mid{border-bottom:1px solid var(--line);display:grid;place-items:center;color:var(--faint)}
+.cmp .mid svg{width:36px;height:12px}
+.eco{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(60px,9vh,100px)}
+.eco div{border-top:1px solid var(--line-2);padding-top:20px}
+.eco b{font-family:var(--serif);font-weight:400;font-size:clamp(44px,4.4vw,70px);line-height:1;letter-spacing:-.02em}
+.eco p{color:var(--mute);margin-top:10px;font-weight:300;font-size:15px}
+
+/* ---------- lineage ---------- */
+.lineage .tl{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;margin-top:20px}
+.lineage .tl::before{content:"";position:absolute;left:0;right:0;top:56px;height:1px;background:var(--line)}
+.lineage .tl .line-fill{position:absolute;left:0;top:56px;height:1px;background:var(--teal);width:0}
+.ev{position:relative;padding-right:22px}
+.ev .yr{font-family:var(--serif);font-size:clamp(30px,2.6vw,44px);line-height:1;letter-spacing:-.02em}
+.ev .dot{position:relative;width:9px;height:9px;border-radius:50%;background:var(--ink);border:1px solid var(--bone-2);margin:12px 0 22px;z-index:1}
+.ev.now .dot{background:var(--teal);border-color:var(--teal);box-shadow:0 0 0 6px rgba(95,198,207,.15)}
+.ev.future .yr{color:var(--faint);font-style:italic}
+.ev.future .dot{border-style:dashed}
+.ev h4{font-weight:400;font-size:15px;line-height:1.35;margin-bottom:8px}
+.ev p{font-size:13px;color:var(--faint);font-weight:300;line-height:1.5}
+
+/* ---------- leadership ---------- */
+.quote{font-family:var(--serif);font-size:clamp(32px,3.8vw,62px);line-height:1.1;letter-spacing:-.015em;max-width:20em}
+.quote em{color:var(--bone-2)}
+.quote-by{margin-top:26px;color:var(--faint)}
+.leaders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(70px,10vh,120px);border-top:1px solid var(--line)}
+.leader{padding:30px 26px 30px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px;min-height:300px}
+.leader+.leader{padding-left:26px}
+.leader:last-child{border-right:0}
+.leader .mono{color:var(--teal)}
+.leader h4{font-family:var(--serif);font-weight:400;font-size:clamp(30px,2.5vw,40px);line-height:1}
+.leader ul{list-style:none;display:grid;gap:8px;margin-top:auto}
+.leader li{font-size:13.5px;color:var(--mute);font-weight:300;padding-left:14px;position:relative}
+.leader li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:1px;background:var(--faint)}
+.leader li b{color:var(--bone);font-weight:400}
+
+/* ---------- partners ---------- */
+.partners{padding-top:clamp(60px,9vh,100px);padding-bottom:clamp(60px,9vh,100px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.partners .row{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:center}
+.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.pgrid div{padding:8px 24px;border-left:1px solid var(--line)}
+.pgrid b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.8vw,28px);line-height:1.1}
+.pgrid span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+
+/* ---------- cta ---------- */
+.cta{position:relative;height:120vh}
+.cta .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cta .img{position:absolute;inset:0;clip-path:inset(18% 22% 18% 22% round 6px);will-change:clip-path}
+.cta .img img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);filter:saturate(.85) brightness(.75)}
+.cta .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,13,16,.3),rgba(8,13,16,.7))}
+.cta .txt{position:relative;text-align:center;padding:0 var(--gut);display:flex;flex-direction:column;align-items:center;gap:30px}
+.cta .txt .h1{font-size:clamp(54px,8vw,136px)}
+.cta .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
+/* ---------- footer ---------- */
+footer{padding:clamp(70px,10vh,110px) var(--gut) 40px calc(var(--gut) + 44px);border-top:1px solid var(--line)}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.ft .brand img{height:24px;width:auto;margin-bottom:24px}
+.ft .brand p{color:var(--mute);font-weight:300;max-width:22em}
+.ft h6{font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+.ft ul{list-style:none;display:grid;gap:9px}
+.ft li,.ft address{font-style:normal;font-size:14px;color:var(--mute);font-weight:300;line-height:1.6}
+.ft a:hover{color:var(--bone)}
+.legal{margin-top:80px;padding-top:26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.legal .tag{font-family:var(--serif);font-size:clamp(30px,4vw,60px);line-height:1;letter-spacing:-.02em;color:var(--bone-2)}
+.legal .tag em{color:var(--teal)}
+
+/* ================= v2 additions ================= */
+video.cgi{transform:scale(1.24);transform-origin:50% 22%}
+/* iris hero */
+.hero{height:200vh;min-height:0;overflow:visible;display:block}
+.hero-stage{position:sticky;top:0;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end}
+.iris{position:absolute;inset:0;clip-path:inset(0% 0% 0% 0% round 0px);will-change:clip-path}
+.iris video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75) contrast(1.05) brightness(.82)}
+.iris-cap{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--faint);opacity:0;z-index:3;text-align:center}
+.iris-cap b{font-family:var(--serif);font-weight:400;font-size:42px;letter-spacing:-.02em;color:var(--bone);text-transform:none}
+/* portals */
+.pt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,40px);align-items:start}
+.portal{display:flex;flex-direction:column;gap:22px}
+.portal[data-shift="1"]{margin-top:90px}.portal[data-shift="2"]{margin-top:180px}
+.portal .pv{position:relative;aspect-ratio:3/4.2;overflow:hidden;border-radius:999px 999px 6px 6px;background:var(--ink-3);border:1px solid var(--line)}
+.portal .pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portal .pv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,13,16,.0) 50%,rgba(8,13,16,.55));pointer-events:none}
+.rtag{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;font-size:10px;color:var(--bone-2);border:1px solid var(--line-2);padding:5px 9px;border-radius:999px;background:rgba(8,13,16,.4);backdrop-filter:blur(6px);white-space:nowrap}
+.portal .mono{color:var(--teal)}
+.portal h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.4vw,38px);line-height:1.05;margin:10px 0 8px}
+.portal p{color:var(--mute);font-weight:300;font-size:15px;max-width:26em}
+/* milestone video */
+.milestones{height:330px}
+.ms-v{height:120px;border-radius:4px;overflow:hidden;margin-bottom:16px;position:relative;border:1px solid var(--line)}
+.ms-v video{width:100%;height:100%;object-fit:cover}
+/* journal marquee */
+.journal{padding:clamp(110px,16vh,190px) 0 clamp(60px,9vh,100px);overflow:hidden}
+.jrow{overflow:hidden;margin-bottom:clamp(12px,1.4vw,20px)}
+.jtrack{display:flex;gap:clamp(12px,1.4vw,20px);width:max-content;animation:jl 70s linear infinite}
+.jrow[data-dir="r"] .jtrack{animation-name:jr;animation-duration:80s}
+.jrow:hover .jtrack{animation-play-state:paused}
+@keyframes jl{to{transform:translateX(-50%)}}
+@keyframes jr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.jtrack figure{position:relative;height:clamp(220px,32vh,340px);aspect-ratio:3/2;overflow:hidden;border-radius:4px;flex:0 0 auto}
+.jtrack figure.t{aspect-ratio:3/4}
+.jtrack img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.85);transition:filter .6s,transform 1.2s var(--ease)}
+.jtrack figure:hover img{filter:none;transform:scale(1.04)}
+.jtrack figcaption{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+/* rig panel videos */
+.panel figure video{width:100%;height:100%;object-fit:cover}
+/* night */
+.night{height:170vh;position:relative}
+.nstage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.nf{position:absolute;inset:0;clip-path:inset(24% 22% 24% 22% round 6px);will-change:clip-path}
+.nf video{width:100%;height:100%;object-fit:cover;filter:contrast(1.1)}
+.nf::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 50%,rgba(8,13,16,.15),rgba(8,13,16,.75))}
+.nt{position:relative;z-index:2;text-align:center;opacity:0;text-shadow:0 2px 30px rgba(0,0,0,.7)}
+.nt .eyebrow::before{display:none}
+.ntag{position:absolute;right:var(--gut);bottom:28px;z-index:2;color:var(--faint)}
+/* crew film */
+.crew{position:relative;height:min(80vh,820px);overflow:hidden;margin-top:clamp(40px,8vh,90px)}
+.cf{position:absolute;inset:-10% 0;will-change:transform}
+.cf video{width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.75)}
+.crew::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink) 0%,transparent 25%,transparent 55%,var(--ink) 100%)}
+.ccap{position:absolute;left:0;right:0;bottom:clamp(30px,6vh,60px);z-index:2}
+.ccap .eyebrow{margin-bottom:16px}
+.ccap .h3{max-width:22em}
+@media (max-width:820px){
+  .pt-grid{grid-template-columns:1fr}
+  .portal[data-shift]{margin-top:0}
+  .portal .pv{aspect-ratio:4/3.4}
+  .milestones{height:290px}
+  .ms-v{height:90px}
+  .nf{clip-path:inset(18% 6% 18% 6% round 6px)}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .nav ul{display:none}.nav .menu{display:inline-flex;align-items:center}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{border-bottom:1px solid var(--line);min-height:200px}
+  .stat:nth-child(2n){border-right:0}
+  .stat:nth-child(odd){padding-left:0}
+  .stat:last-child{grid-column:1/-1}
+  .leaders{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .leader:nth-child(2n){border-right:0}.leader:nth-child(odd){padding-left:0}
+  .leader{border-bottom:1px solid var(--line)}
+  .lineage .tl{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:50px}
+  .lineage .tl::before,.lineage .tl .line-fill{display:none}
+  .pgrid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
+  .partners .row{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  :root{--gut:16px}
+  .wrap,.hero-inner,footer{padding-left:var(--gut)}
+  .rule{margin-left:var(--gut)}
+  .gauge{display:none}
+  .nav .btn{display:none}
+  .hero-inner{grid-template-columns:1fr}
+  .hero .side{display:none}
+  .sec-head,.problem .big,.race,.intel .grid{grid-template-columns:1fr}
+  .bar,.axis{grid-template-columns:96px 1fr;gap:12px}
+  .bar .lbl{font-size:12px}
+  .bar .fill span{display:none}
+  .stats{grid-template-columns:1fr}
+  .stat,.stat+.stat{padding:28px 0;border-right:0;min-height:0}
+  .descent{height:420vh}
+  .descent .hud{grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto;padding-left:var(--gut)}
+  .descent .legend{display:none}
+  .milestones{grid-column:1;grid-row:4;justify-self:stretch;height:170px;margin-top:20px}
+  .descent .counter{grid-row:3}
+  .rig{height:auto}
+  .rig .stage{position:relative;height:auto;padding:110px 0}
+  .rig .track{flex-direction:column;padding:0 var(--gut);transform:none!important}
+  .panel,.panel.intro{width:100%}
+  .panel figure{height:62vw}
+  .rig .prog{display:none}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tile:nth-child(3){display:none}
+  .verb{grid-template-columns:40px 1fr;}
+  .verb p{grid-column:2}
+  .footprint .cmp{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr)}
+  .cmp .c{flex-direction:column;gap:6px}
+  .cmp .c span{font-size:13px}
+  .eco{grid-template-columns:1fr}
+  .lineage .tl{grid-template-columns:1fr 1fr}
+  .leaders{grid-template-columns:1fr}
+  .leader,.leader+.leader{padding:26px 0;border-right:0;min-height:0}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .pgrid div{padding:8px 14px}
+  .ft{grid-template-columns:1fr}
+  .cta .img{clip-path:inset(10% 6% 10% 6% round 6px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .manifesto p .w{opacity:1!important}
+}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld">
+    <div class="mono" style="color:var(--faint)">XtremeX · Mining Technology</div>
+    <div class="ld-num"><span id="ldNum">0000</span><span style="font-size:.3em;color:var(--mute);margin-left:.2em">ft</span></div>
+    <div class="ld-bar"><i id="ldBar"></i></div>
+  </div>
+</div>
+
+<nav class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="XtremeX home"><img src="assets/logo/XtremeX-logo-transparent-bg-WHITE.png" alt="XtremeX Mining Technology"></a>
+  <ul>
+    <li><a href="#rig">Technology</a></li>
+    <li><a href="#results">Field Results</a></li>
+    <li><a href="#problem">Why It Matters</a></li>
+    <li><a href="#company">Company</a></li>
+    <li><a href="#footer">News</a></li>
+  </ul>
+  <a class="btn btn-ghost" href="#contact">Partner with us</a>
+  <button class="menu" aria-label="Open menu">Menu</button>
+</nav>
+
+<div class="gauge" aria-hidden="true">
+  <div class="rail"><div class="ticks" id="ticks"></div><i id="gaugeMark" style="top:0"></i></div>
+  <div class="read" id="gaugeRead">Depth 0000 ft</div>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+ <div class="hero-stage">
+  <div class="iris" id="iris">
+    <video autoplay muted loop playsinline preload="auto" poster="assets/img/f-zoom.jpg">
+      <source src="assets/video/zoom-hd.mp4" type="video/mp4">
+    </video>
+    <div class="shade"></div>
+    <div class="grain"></div>
+  </div>
+  <div class="iris-cap mono" id="irisCap"><span>Entering the ground</span><b id="irisFt">0 ft</b></div>
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow fade-up"><span class="live"></span>XMR-001 &nbsp;·&nbsp; Drilling in Arizona</div>
+      <h1 class="h1"><span class="ln"><span>The fastest way</span></span><span class="ln"><span>to the <em>orebody.</em></span></span></h1>
+      <div class="sub">
+        <p class="lede fade-up">Hybrid coiled-tubing drilling for critical-mineral exploration. Proven over 25 years in oil and gas. Now drilling more than three times faster in hard rock.</p>
+        <div class="ctas fade-up">
+          <a class="btn btn-solid" href="#results">See field results <svg class="arr" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor"/></svg></a>
+          <a class="btn btn-ghost" href="#rig">Explore the rig</a>
+        </div>
+      </div>
+    </div>
+    <div class="side fade-up">
+      <div class="k">4,975 ft</div>
+      <div class="mono">Deepest hole in the field</div>
+    </div>
+  </div>
+  <div class="cue mono"><span>Scroll to descend</span><i></i></div>
+ </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto wrap" id="manifesto">
+  <div class="stick">
+    <div class="eyebrow">Why we exist</div>
+    <p id="manifestoText">The energy transition runs on copper, lithium and nickel. The deposits we know won't meet demand, and the next ones lie deeper. Finding them still takes decades, and most of that time is spent drilling. <em>So we rebuilt the drill.</em></p>
+  </div>
+</section>
+
+<!-- THREE WAYS DOWN (portals) -->
+<section class="portals sec wrap" id="modes">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Below the surface</div>
+      <h2 class="h2"><span class="reveal-line"><span>One rig.</span></span><span class="reveal-line"><span><em>Three ways down.</em></span></span></h2>
+    </div>
+    <p class="lede" data-reveal>Rotary pipe through the cover, coiled tubing for speed and wireline coring for the answer. All three come from the same rig on the same pad, with no change of equipment.</p>
+  </div>
+  <div class="pt-grid">
+    <figure class="portal" data-shift="0"><div class="pv"><video class="cgi" muted loop playsinline preload="none" data-src="assets/video/ug-rotary.mp4" poster="assets/img/f-ug-rotary.jpg"></video><span class="rtag mono">Rendering</span></div>
+      <figcaption><span class="mono">01 · Rotary</span><h3>Through the overburden</h3><p>Jointed pipe and an electric top drive cut through unmineralised cover, vertical or slanted.</p></figcaption></figure>
+    <figure class="portal" data-shift="1"><div class="pv"><video class="cgi" muted loop playsinline preload="none" data-src="assets/video/ug-coil.mp4" poster="assets/img/f-ug-coil.jpg"></video><span class="rtag mono">Rendering</span></div>
+      <figcaption><span class="mono">02 · Coil</span><h3>Then, speed</h3><p>Continuous coiled tubing with no connections. Chips are sampled at a known depth while it drills.</p></figcaption></figure>
+    <figure class="portal" data-shift="2"><div class="pv"><video class="cgi" muted loop playsinline preload="none" data-src="assets/video/ug-core.mp4" poster="assets/img/f-ug-core.jpg"></video><span class="rtag mono">Rendering</span></div>
+      <figcaption><span class="mono">03 · Core</span><h3>Then, the answer</h3><p>Wireline coring recovers the rock itself. Coil drilling and coring in one rig is protected by XtremeX patents.</p></figcaption></figure>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem sec wrap" id="problem">
+  <div class="big">
+    <div>
+      <div class="eyebrow" style="margin-bottom:30px">The bottleneck</div>
+      <div class="years" data-reveal>16–29<small>years from discovery to production. Ten to twelve of them are spent on exploration drilling and studies.<sup>4</sup></small></div>
+    </div>
+    <div class="facts" data-reveal>
+      <div class="fact"><b>30%</b><p>Shortfall in copper supply against demand by 2035, based on announced mines.<sup>1</sup></p></div>
+      <div class="fact"><b>40%</b><p>Shortfall in lithium supply over the same horizon.<sup>1</sup></p></div>
+      <div class="fact"><b>$2.1T</b><p>New mining investment needed by 2050, including about $250 billion for copper alone.<sup>2,3</sup></p></div>
+      <div class="fact"><b>Now</b><p>Securing critical minerals has become a matter of national security, not just economics.</p></div>
+    </div>
+  </div>
+
+  <div class="stalled" data-reveal>
+    <div class="stalled-head">
+      <h3>American deposits, still waiting.</h3>
+      <div class="mono" style="color:var(--faint)">Years since discovery · none producing in 2024</div>
+    </div>
+    <div class="bars" id="bars">
+      <div class="bar"><div class="lbl">Copperwood, MI</div><div class="track"><div class="band"></div><div class="fill" data-w="16"><span>Found 2008</span><b>16</b></div></div></div>
+      <div class="bar"><div class="lbl">Maturi, MN</div><div class="track"><div class="band"></div><div class="fill" data-w="18"><span>Found 2006</span><b>18</b></div></div></div>
+      <div class="bar"><div class="lbl">Resolution, AZ</div><div class="track"><div class="band"></div><div class="fill" data-w="29"><span>Found 1995</span><b>29</b></div></div></div>
+      <div class="bar"><div class="lbl">Pebble, AK</div><div class="track"><div class="band"></div><div class="fill" data-w="34"><span>Found 1990</span><b>34</b></div></div></div>
+      <div class="bar"><div class="lbl">Lithium Nevada, NV</div><div class="track"><div class="band"></div><div class="fill" data-w="46"><span>Found 1978</span><b>46</b></div></div></div>
+    </div>
+    <div class="axis"><span></span><div><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50 yrs</span></div></div>
+    <p class="note" style="margin-top:22px">Shaded band: typical 17–20 year project. Source: S&amp;P Global Market Intelligence, “Mine development times: The US in perspective,” June 2024.</p>
+  </div>
+</section>
+
+<!-- DESCENT -->
+<section class="descent" id="descent">
+  <div class="stage">
+    <canvas id="gl"></canvas>
+    <div class="vign"></div>
+    <div class="hud">
+      <div class="title">
+        <div class="eyebrow">XMT-Hole 1 · Arizona</div>
+        <h2 class="h2">Down to <em>4,975&nbsp;feet</em> in twelve days.</h2>
+      </div>
+      <div class="legend mono">
+        <span>XtremeX coil · XMT-Hole 1 <i></i></span>
+        <span>Conventional offset holes <i class="off"></i></span>
+      </div>
+      <div class="counter">
+        <div class="n"><span id="depthNum">0</span><small>ft</small></div>
+        <div class="mono" id="depthDay">Day 0.0 · Collar</div>
+      </div>
+      <div class="milestones">
+        <div class="ms" data-at="0"><div class="mono">0–200 ft · Collar</div><h4>Casing set. Clock starts.</h4><p>The collar section is excluded. Drilling time is measured from 200 ft to total depth.</p></div>
+        <div class="ms" data-at="2067"><div class="ms-v"><video class="cgi" muted loop playsinline preload="none" data-src="assets/video/ug-coil.mp4" poster="assets/img/f-ug-coil.jpg"></video></div><div class="mono">2,067 ft · Pre-collar</div><h4>Pre-collar in 3.6 days.</h4><p>The conventional offset hole needed 9.5 days to reach the same depth. That is 2.6× faster on coil alone.</p></div>
+        <div class="ms" data-at="3700"><div class="mono">~3,700 ft · The old limit</div><h4>Where the offsets stopped.</h4><p>Both conventional offset holes ended near 3,700 ft, after ground-stability issues and extra casing runs.</p></div>
+        <div class="ms" data-at="4975"><div class="ms-v"><video class="cgi" muted loop playsinline preload="none" data-src="assets/video/ug-core.mp4" poster="assets/img/f-ug-core.jpg"></video></div><div class="mono">4,975 ft · Total depth</div><h4>33% deeper. Zero hole problems.</h4><p>The deepest depth reached in this field. The rig averaged roughly 400 ft per day, 3.3–3.7× the offset holes.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results sec wrap" id="results">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Field results · 2026</div>
+      <h2 class="h2"><span class="reveal-line"><span>Maiden hole.</span></span><span class="reveal-line"><span><em>Every objective met.</em></span></span></h2>
+    </div>
+    <p class="lede" data-reveal>XMT-Hole 1 was drilled for a customer in Arizona and measured against two conventional offset holes on the same ground. Holes 2 and 3 added directional control and blended pipe-and-coil drilling.</p>
+  </div>
+  <div class="stats" data-reveal>
+    <div class="stat"><div class="v">~<span data-count="400">0</span><small>ft/day</small></div><div class="k">Average progress</div><div class="d">4,775 ft in 12.0 days</div></div>
+    <div class="stat"><div class="v"><span data-count="3.3" data-dec="1">0</span>–3.7×</div><div class="k">Faster than offsets</div><div class="d">Offsets averaged 107–119 ft/day</div></div>
+    <div class="stat"><div class="v"><span data-count="33">0</span><small>%</small></div><div class="k">Deeper</div><div class="d">4,975 ft vs ~3,700 ft total depth</div></div>
+    <div class="stat"><div class="v">~<span data-count="50">0</span><small>%</small></div><div class="k">Lower cost per foot</div><div class="d">All-in, to ~3,700 ft</div></div>
+    <div class="stat"><div class="v"><span data-count="0">0</span></div><div class="k">Hole problems</div><div class="d">Offsets needed extra casing runs</div></div>
+  </div>
+
+  <div class="race">
+    <div data-reveal>
+      <div class="eyebrow">Pre-collar race</div>
+      <h3>Days from ~200&nbsp;ft to ~2,000&nbsp;ft.</h3>
+      <p class="lede" style="font-size:16px">Elapsed calendar time, including rod trips, casing, standby and repairs. This is not penetration rate.</p>
+    </div>
+    <div class="lanes" id="lanes">
+      <div class="lane"><div class="top"><span>Offset Hole 1 · conventional tricone</span><b>9.5<small>days</small></b></div><div class="tr"><i data-w="100"></i></div></div>
+      <div class="lane x"><div class="top"><span>XMT-Hole 2 · coil, directional control</span><b>6.4<small>1.5× faster</small></b></div><div class="tr"><i data-w="67.4"></i></div></div>
+      <div class="lane x"><div class="top"><span>XMT-Hole 3 · top drive then coil</span><b>6.0<small>1.6× faster</small></b></div><div class="tr"><i data-w="63.2"></i></div></div>
+      <div class="lane x"><div class="top"><span>XMT-Hole 1 · coil only</span><b>3.6<small>2.6× faster</small></b></div><div class="tr"><i data-w="37.9"></i></div></div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:60px">Main-hole drilling only, from 200 ft to end of hole. Offset holes are taken from drill records. Results are XtremeX's own, come from a small number of holes, and have not been independently verified. Offset holes differ in hole size, equipment and conditions. XMT-Hole 3 is in progress and its figures are approximate.</p>
+</section>
+
+<!-- FIELD JOURNAL -->
+<section class="journal" id="journal">
+  <div class="sec-head wrap">
+    <div>
+      <div class="eyebrow">Field journal · Arizona, 2026</div>
+      <h2 class="h2"><span class="reveal-line"><span>Not a rendering.</span></span><span class="reveal-line"><span><em>A rig in the ground.</em></span></span></h2>
+    </div>
+    <p class="lede" data-reveal>XMR-001 on location from first light to after dark. Hover to pause.</p>
+  </div>
+  <div class="jrow" data-dir="l"><div class="jtrack">
+    <figure><img src="assets/img/p19.jpg" alt="" loading="lazy"><figcaption>Sunset · main hole</figcaption></figure>
+    <figure class="t"><img src="assets/img/p02.jpg" alt="" loading="lazy"><figcaption>Mast at dusk</figcaption></figure>
+    <figure><img src="assets/img/p26.jpg" alt="" loading="lazy"><figcaption>Drill pad · aerial</figcaption></figure>
+    <figure class="t"><img src="assets/img/p08.jpg" alt="" loading="lazy"><figcaption>Injector &amp; top drive</figcaption></figure>
+    <figure><img src="assets/img/p16.jpg" alt="" loading="lazy"><figcaption>After dark</figcaption></figure>
+    <figure><img src="assets/img/p12.jpg" alt="" loading="lazy"><figcaption>Rig-up complete</figcaption></figure>
+  </div></div>
+  <div class="jrow" data-dir="r"><div class="jtrack">
+    <figure class="t"><img src="assets/img/p22.jpg" alt="" loading="lazy"><figcaption>Crew on the rig floor</figcaption></figure>
+    <figure><img src="assets/img/p06.jpg" alt="" loading="lazy"><figcaption>Driller's cabin</figcaption></figure>
+    <figure><img src="assets/img/p14.jpg" alt="" loading="lazy"><figcaption>Fabrication</figcaption></figure>
+    <figure class="t"><img src="assets/img/p10.jpg" alt="" loading="lazy"><figcaption>Night lights</figcaption></figure>
+    <figure><img src="assets/img/p18.jpg" alt="" loading="lazy"><figcaption>Golden hour · aerial</figcaption></figure>
+    <figure><img src="assets/img/p25.jpg" alt="" loading="lazy"><figcaption>Site overview</figcaption></figure>
+  </div></div>
+</section>
+
+<!-- RIG -->
+<section class="rig" id="rig">
+  <div class="stage">
+    <div class="track" id="rigTrack">
+      <div class="panel intro">
+        <div class="eyebrow">The platform · XMR-001</div>
+        <h2 class="h2">One rig.<br><em>Two ways to drill.</em></h2>
+        <p class="lede">Continuous coiled tubing for speed through the pre-collar. An electric top drive for rotary drilling and coring. One automated platform switches between them.</p>
+      </div>
+      <article class="panel">
+        <figure><img src="assets/img/p08.jpg" alt="XtremeX rig mast with injector head" loading="lazy"><figcaption>01 / 05</figcaption></figure>
+        <h3>Coiled tubing &amp; injector head</h3>
+        <p>A continuous steel string means no connections to make or break. Our injector head drives it to depth with steady weight on bit and continuous circulation.</p>
+        <div class="spec"><div><b>~520</b><span>ft/day, coil only</span></div><div><b>1,359 ft</b><span>One bit, re-run</span></div></div>
+      </article>
+      <article class="panel">
+        <figure><img src="assets/img/p02.jpg" alt="Rig at dusk under lights" loading="lazy"><figcaption>02 / 05</figcaption></figure>
+        <h3>AC-electric top drive</h3>
+        <p>Variable-frequency electric drive for rotary drilling and coring. It delivers precise, instant power with no hydraulic oscillation, which improves bit life and core quality.</p>
+        <div class="spec"><div><b>500–2,000 m</b><span>Depth range</span></div><div><b>Vertical or slant</b><span>Hybrid pipe</span></div></div>
+      </article>
+      <article class="panel">
+        <figure><video class="cgi" muted loop playsinline preload="none" data-src="assets/video/r-pipes.mp4" poster="assets/img/f-r-pipes.jpg"></video><figcaption>03 / 05 · Rendering</figcaption></figure>
+        <h3>Automated pipe handling</h3>
+        <p>Joints and core are handled by machine, not by hand. Fewer touch points and fewer suspended loads keep the crew away from the hazards.</p>
+        <div class="spec"><div><b>97%</b><span>Less risk exposure*</span></div><div><b>6 vs 18</b><span>Personnel</span></div></div>
+      </article>
+      <article class="panel">
+        <figure><video class="cgi" muted loop playsinline preload="none" data-src="assets/video/r-aerial.mp4" poster="assets/img/f-r-aerial.jpg"></video><figcaption>04 / 05 · Rendering</figcaption></figure>
+        <h3>Closed-loop fluid system</h3>
+        <p>High-pressure fluid recycling keeps the hole stable at depth and cuts water haulage to a fraction of a conventional program.</p>
+        <div class="spec"><div><b>2 vs 18</b><span>Water trucks</span></div><div><b>99%</b><span>Less water CO₂e</span></div></div>
+      </article>
+      <article class="panel">
+        <figure><img src="assets/img/p23.jpg" alt="Rig floor detail" loading="lazy"><figcaption>05 / 05</figcaption></figure>
+        <h3>Chip sampling &amp; core tracking</h3>
+        <p>Continuous circulation returns depth-accurate chips to surface while drilling. Automated software tracks every core, chip and foot drilled.</p>
+        <div class="spec"><div><b>Live</b><span>Depth control</span></div><div><b>Roadmap</b><span>In-situ rock analysis</span></div></div>
+      </article>
+    </div>
+    <div class="prog"><i id="rigProg"></i></div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- INTELLIGENCE -->
+<section class="intel sec wrap" id="intel">
+  <div class="grid">
+    <div>
+      <div class="eyebrow" style="margin-bottom:26px">Drilling intelligence</div>
+      <h2 class="h2"><span class="reveal-line"><span>It reads the hole</span></span><span class="reveal-line"><span><em>as it drills.</em></span></span></h2>
+      <p class="lede" style="margin-top:28px" data-reveal>An AI drilling agent watches every sensor on the rig, second by second. It learns from every hole we have drilled and warns the crew before a problem costs rig time.</p>
+      <div class="verbs" data-reveal>
+        <div class="verb"><span class="mono">01</span><b>Reads</b><p>Weight, torque, rate, depth, pressure and surveys, every second.</p></div>
+        <div class="verb"><span class="mono">02</span><b>Predicts</b><p>Re-analyses the full hole every hour against every past run.</p></div>
+        <div class="verb"><span class="mono">03</span><b>Decides</b><p>Suggests the next action, ranked by urgency.</p></div>
+        <div class="verb"><span class="mono">04</span><b>Alerts</b><p>Sends phone and email alerts to the rig and the office.</p></div>
+      </div>
+    </div>
+    <div class="console" data-reveal>
+      <div class="bar-top"><span>EDR Monitor · XMT-Hole 3</span><span class="live"><i></i>Live</span></div>
+      <div class="tiles">
+        <div class="tile"><div class="mono">Bit depth</div><b id="tDepth">2,128<small>ft</small></b></div>
+        <div class="tile"><div class="mono">Penetration rate</div><b id="tRop">39<small>ft/hr</small></b></div>
+        <div class="tile warn"><div class="mono">Circ. pressure</div><b id="tPsi">3,450<small>psi</small></b></div>
+      </div>
+      <div class="spark"><div class="mono"><span>Circulating pressure · last 20 min</span><span>Const. flow</span></div><canvas id="spark"></canvas></div>
+      <div class="alert">
+        <span class="tag">● Alarm · Worsening</span>
+        <h5>Likely restriction below the tool.</h5>
+        <ol>
+          <li><b>1</b>Pick up off bottom and circulate clean<span class="s">Now</span></li>
+          <li><b>2</b>Check returns against flow in<span class="s">Next</span></li>
+          <li><b>3</b>Plan inspection trip if pressure doesn't recover<span class="s">Decide</span></li>
+        </ol>
+      </div>
+      <div class="foot">Illustrative alert; values are examples. The agent supports the driller's judgement and does not replace it.</div>
+    </div>
+  </div>
+</section>
+
+<!-- AFTER DARK -->
+<section class="night" id="night">
+  <div class="nstage">
+    <div class="nf" id="nightFrame"><video muted loop playsinline preload="none" data-src="assets/video/night.mp4" poster="assets/img/f-night.jpg"></video></div>
+    <div class="nt">
+      <div class="eyebrow" style="justify-content:center">XMR-001 · Arizona · After dark</div>
+      <h2 class="h2">The ground doesn't<br><em>keep office hours.</em></h2>
+    </div>
+    <span class="ntag mono">Field footage</span>
+  </div>
+</section>
+
+<!-- FOOTPRINT -->
+<section class="footprint sec wrap" id="footprint" style="padding-top:40px">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Footprint</div>
+      <h2 class="h2"><span class="reveal-line"><span>Same output.</span></span><span class="reveal-line"><span><em>A fraction of the footprint.</em></span></span></h2>
+    </div>
+    <p class="lede" data-reveal>Deeper. Faster. Greener. Safer. These are the four words on the side of every XtremeX unit. Here is what greener and safer look like on a drill pad.</p>
+  </div>
+  <div class="cmp" id="cmp">
+    <div class="hd">Conventional program</div><div class="hd"></div><div class="hd r">XtremeX</div>
+    <div class="c l"><b>3</b><span>Drill rigs</span></div><div class="mid"><svg viewBox="0 0 36 12" fill="none"><path d="M0 6h34M29 1l5 5-5 5" stroke="currentColor"/></svg></div><div class="c"><b data-to="1">3</b><span>XtremeX rig</span></div>
+    <div class="c l"><b>18</b><span>Water trucks</span></div><div class="mid"><svg viewBox="0 0 36 12" fill="none"><path d="M0 6h34M29 1l5 5-5 5" stroke="currentColor"/></svg></div><div class="c"><b data-to="2">18</b><span>Water trucks</span></div>
+    <div class="c l"><b>6</b><span>Fuel trucks</span></div><div class="mid"><svg viewBox="0 0 36 12" fill="none"><path d="M0 6h34M29 1l5 5-5 5" stroke="currentColor"/></svg></div><div class="c"><b data-to="1">6</b><span>Fuel truck</span></div>
+    <div class="c l"><b>18</b><span>Personnel</span></div><div class="mid"><svg viewBox="0 0 36 12" fill="none"><path d="M0 6h34M29 1l5 5-5 5" stroke="currentColor"/></svg></div><div class="c"><b data-to="6">18</b><span>Personnel</span></div>
+  </div>
+  <div class="eco" data-reveal>
+    <div><b>&gt;55%</b><p>Reduction in diesel CO₂ equivalent</p></div>
+    <div><b>94%</b><p>Fewer touch points, and 67% less human exposure</p></div>
+    <div><b>99%</b><p>Reduction in water CO₂ equivalent</p></div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- LINEAGE -->
+<section class="lineage sec wrap" id="lineage">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Lineage</div>
+      <h2 class="h2"><span class="reveal-line"><span>Twenty-five years</span></span><span class="reveal-line"><span><em>in the making.</em></span></span></h2>
+    </div>
+    <p class="lede" data-reveal>XtremeX is not a first attempt. It is the third generation of a technology this team invented, commercialised and sold, now carried into mining.</p>
+  </div>
+  <div class="tl" id="tl">
+    <div class="line-fill" id="tlFill"></div>
+    <div class="ev"><div class="yr">1997</div><div class="dot"></div><h4>Hybrid coiled-tubing drilling is born</h4><p>Hydraulic hybrid CTD is introduced in oil and gas.</p></div>
+    <div class="ev"><div class="yr">2005</div><div class="dot"></div><h4>AC-electric hybrid rigs</h4><p>The move to AC variable-frequency electric drive.</p></div>
+    <div class="ev"><div class="yr">2007</div><div class="dot"></div><h4>Newmont joint venture</h4><p>25 holes and 12,200 m drilled. 6× rate of penetration against diamond core, with 0.1° average deviation.</p></div>
+    <div class="ev"><div class="yr">2016</div><div class="dot"></div><h4>Xtreme Coil sold to SLB</h4><p>The predecessor company exits for $250M after deploying CTD with Baker Hughes.</p></div>
+    <div class="ev"><div class="yr">2022</div><div class="dot"></div><h4>XtremeX formed</h4><p>Acquires Newmont's mining patents to build the XMR-001.</p></div>
+    <div class="ev"><div class="yr">2025</div><div class="dot"></div><h4>$11M Series A</h4><p>Led by GoGreen Partners, with first deployment alongside Ivanhoe Electric.</p></div>
+    <div class="ev now"><div class="yr">2026</div><div class="dot"></div><h4>XMR-001 drilling in Arizona</h4><p>Maiden hole meets every objective: 3×+ speed and 4,975 ft depth.</p></div>
+    <div class="ev future"><div class="yr">2030</div><div class="dot"></div><h4>The autonomous rig</h4><p>One rig that drills, cores and reads the rock as it goes.</p></div>
+  </div>
+</section>
+
+<!-- CREW FILM -->
+<section class="crew" id="crew">
+  <div class="cf"><video muted loop playsinline preload="none" data-src="assets/video/team.mp4" poster="assets/img/f-team.jpg"></video></div>
+  <div class="ccap wrap"><div class="eyebrow">The XMR-001 crew</div><p class="h3">Built in oil and gas. Proven in hard rock. Run by the people who made it.</p></div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="sec wrap" id="company" style="padding-top:40px">
+  <div class="eyebrow" style="margin-bottom:36px">Leadership</div>
+  <blockquote class="quote" data-reveal>“The mining sector can move forward by adopting technologies proven in other industries. <em>This step change will change mining for good.</em>”</blockquote>
+  <div class="quote-by mono" data-reveal>Tom Wood · Chairman &amp; Co-Founder</div>
+  <div class="leaders" data-reveal>
+    <div class="leader"><div class="mono">Chairman · Co-Founder</div><h4>Tom Wood</h4><ul><li>Founder &amp; CEO, Xtreme Coil &amp; Drilling, <b>sold to SLB for $250M</b></li><li>Founder, Savannah Drilling, <b>IPO at $1.1B</b></li><li>Co-Founder, NESR, <b>IPO at $1.1B</b></li></ul></div>
+    <div class="leader"><div class="mono">CEO · Co-Founder</div><h4>Matt Porter</h4><ul><li>CEO, Pioneer Energy Services, <b>sold to Patterson-UTI for $295M</b></li><li>CFO/CEO, Xtreme Drilling</li><li>CFO, Bronco Drilling, <b>sold to Chesapeake for $315M</b></li></ul></div>
+    <div class="leader"><div class="mono">COO · Co-Founder</div><h4>Charlie Proulx</h4><ul><li>VP Coiled Tubing, US Land, <b>Schlumberger</b></li><li>SVP Global Operations, Xtreme Coil &amp; Drilling</li><li>COO, Edge OFS · President, Reliance OFS</li></ul></div>
+    <div class="leader"><div class="mono">CDO · CCO</div><h4>Dhiraj Dudeja</h4><ul><li>Co-Founder &amp; CCO, NESR, <b>IPO at $1.1B</b></li><li>Director, Commercial Production Group, <b>Schlumberger</b></li><li>Global line management, wireline and OFS</li></ul></div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners wrap" id="partners">
+  <div class="row">
+    <div class="eyebrow">Backed &amp; deployed by</div>
+    <div class="pgrid">
+      <div><b>Baker Hughes</b><span>Investor · downhole</span></div>
+      <div><b>Precision Drilling</b><span>Investor · manufacturing</span></div>
+      <div><b>Ivanhoe Electric</b><span>Deployment partner</span></div>
+      <div><b>Colorado School of Mines</b><span>Investor · R&amp;D</span></div>
+      <div><b>GoGreen Partners</b><span>Series A lead</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="stage">
+    <div class="img" id="ctaImg"><img src="assets/img/p19.jpg" alt="XtremeX rig at sunset in Arizona" loading="lazy"></div>
+    <div class="txt">
+      <div class="eyebrow" style="color:var(--bone-2)">Partner with XtremeX</div>
+      <h2 class="h1">Put your target<br><em>within reach.</em></h2>
+      <div class="ctas">
+        <a class="btn btn-solid" href="mailto:info@xtremexmining.com">Start a drilling program <svg class="arr" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor"/></svg></a>
+        <a class="btn btn-ghost" href="mailto:info@xtremexmining.com">Investor enquiries</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="footer">
+  <div class="ft">
+    <div class="brand"><img src="assets/logo/XtremeX-logo-transparent-bg-WHITE.png" alt="XtremeX"><p>Next-generation hybrid drilling for the critical minerals the world runs on.</p></div>
+    <div><h6>Company</h6><ul><li><a href="#rig">Technology</a></li><li><a href="#results">Field Results</a></li><li><a href="#company">Leadership</a></li><li><a href="#footprint">Sustainability</a></li><li><a href="#">News</a></li></ul></div>
+    <div><h6>United States</h6><address>XtremeX Mining Technology, Inc.<br>6575 West Loop South, Suite 500<br>Bellaire, TX 77401</address></div>
+    <div><h6>Canada</h6><address>XtremeX Mining Technology Corp.<br>PO Box 68075<br>Calgary RPO Crowfoot, AB T3G 3N8</address><ul style="margin-top:16px"><li><a href="mailto:info@xtremexmining.com">info@xtremexmining.com</a></li><li><a href="https://www.linkedin.com/company/xtremex-mining-technology">LinkedIn</a></li></ul></div>
+  </div>
+  <div class="legal">
+    <div class="tag">Deeper. Faster. <em>Greener.</em> Safer.</div>
+    <div class="note" style="max-width:36em">© 2026 XtremeX Mining Technology, Inc. Sources: ¹ IEA Global Critical Minerals Outlook 2025 · ² BloombergNEF 2024 · ³ BHP via MINING.COM 2025 · ⁴ S&amp;P Global Market Intelligence 2023–24. * Newmont JV pilot, 2007–2013. Forward-looking statements are subject to risks and uncertainties.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+
+<script>
+/* ===== core: smooth scroll + reveals ===== */
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+gsap.registerPlugin(ScrollTrigger);
+let lenis = null;
+if (!RM && window.Lenis) {
+  lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href'); if (id.length < 2) return;
+  const el = document.querySelector(id); if (!el) return;
+  e.preventDefault(); lenis ? lenis.scrollTo(el, { offset: 0, duration: 1.6 }) : el.scrollIntoView({ behavior: 'smooth' });
+}));
+
+/* loader → hero intro */
+(function loader(){
+  const num = document.getElementById('ldNum'), bar = document.getElementById('ldBar'), L = document.getElementById('loader');
+  const o = { v: 0 };
+  const dur = RM ? 0.01 : 1.6;
+  gsap.to(o, { v: 4975, duration: dur, ease: 'power3.inOut', onUpdate(){ num.textContent = String(Math.round(o.v)).padStart(4,'0'); bar.style.transform = `scaleX(${o.v/4975})`; },
+    onComplete(){ L.classList.add('done'); intro(); } });
+})();
+function intro(){
+  gsap.to('.hero .h1 .ln>span', { y: 0, duration: 1.4, ease: 'expo.out', stagger: .12 });
+  gsap.to('.hero .fade-up', { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: .1, delay: .35 });
+}
+
+/* nav state */
+const nav = document.getElementById('nav');
+ScrollTrigger.create({ start: 80, onUpdate: s => nav.classList.toggle('scrolled', s.scroll() > 80) });
+
+/* depth gauge */
+(function(){
+  const t = document.getElementById('ticks');
+  for (let i=0;i<=20;i++){ const b=document.createElement('b'); b.style.top=(i*5)+'%'; if(i%5===0){b.style.width='9px';b.style.left='-4px'} t.appendChild(b); }
+  const mark = document.getElementById('gaugeMark'), read = document.getElementById('gaugeRead');
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => {
+    mark.style.top = (s.progress*100)+'%';
+    read.textContent = 'Depth ' + String(Math.round(s.progress*4975)).padStart(4,'0') + ' ft';
+  }});
+})();
+
+/* generic reveals */
+gsap.utils.toArray('[data-reveal]').forEach(el => {
+  gsap.from(el, { opacity: 0, y: 40, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 86%' } });
+});
+gsap.utils.toArray('.reveal-line>span').forEach(el => {
+  gsap.from(el, { yPercent: 105, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: el.parentElement, start: 'top 88%' } });
+});
+
+/* manifesto word scrub */
+(function(){
+  const p = document.getElementById('manifestoText');
+  const walk = (node) => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(w => { if (!w.trim()) { frag.append(w); return; } const s=document.createElement('span'); s.className='w'; s.textContent=w; frag.append(s); });
+        n.replaceWith(frag);
+      } else walk(n);
+    });
+  };
+  walk(p);
+  const words = p.querySelectorAll('.w');
+  ScrollTrigger.create({ trigger: '#manifesto', start: 'top 60%', end: 'bottom bottom', onUpdate: s => {
+    const k = s.progress * words.length * 1.05;
+    words.forEach((w,i) => w.style.opacity = Math.min(1, Math.max(.14, k - i)));
+  }});
+})();
+
+/* stalled bars */
+ScrollTrigger.create({ trigger: '#bars', start: 'top 80%', once: true, onEnter(){
+  document.querySelectorAll('#bars .fill').forEach((f,i)=> gsap.to(f,{ width: (f.dataset.w/50*100)+'%', duration: 1.6, ease:'expo.out', delay: i*.08 }));
+}});
+
+/* count-ups */
+document.querySelectorAll('[data-count]').forEach(el => {
+  const to = parseFloat(el.dataset.count), dec = +(el.dataset.dec||0);
+  ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter(){
+    const o={v:0}; gsap.to(o,{v:to,duration:2,ease:'power3.out',onUpdate(){ el.textContent = o.v.toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }});
+  }});
+});
+
+/* pre-collar lanes */
+ScrollTrigger.create({ trigger: '#lanes', start: 'top 80%', once: true, onEnter(){
+  document.querySelectorAll('#lanes .tr i').forEach((f,i)=> gsap.to(f,{ width: f.dataset.w+'%', duration: 1.8, ease:'expo.out', delay: i*.12 }));
+}});
+
+/* horizontal rig */
+(function(){
+  const sec = document.getElementById('rig'), track = document.getElementById('rigTrack'), prog = document.getElementById('rigProg');
+  const imgs = track.querySelectorAll('figure img');
+  const mq = matchMedia('(max-width:820px)');
+  ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', onUpdate: s => {
+    if (mq.matches) return;
+    const max = track.scrollWidth - innerWidth + 60;
+    track.style.transform = `translate3d(${-s.progress*max}px,0,0)`;
+    prog.style.width = (s.progress*100)+'%';
+    imgs.forEach((im,i)=>{ im.style.transform = `scale(1.12) translateX(${(s.progress*5 - i)*-2.4}%)`; });
+  }});
+})();
+
+/* timeline fill */
+ScrollTrigger.create({ trigger:'#tl', start:'top 75%', end:'bottom 40%', scrub: true, onUpdate: s => { document.getElementById('tlFill').style.width = (s.progress*87.5)+'%'; } });
+
+/* footprint numbers morph */
+ScrollTrigger.create({ trigger:'#cmp', start:'top 70%', once:true, onEnter(){
+  document.querySelectorAll('#cmp [data-to]').forEach((b,i)=>{ const o={v:+b.textContent}; gsap.to(o,{v:+b.dataset.to,duration:1.6,ease:'power3.inOut',delay:.15*i,onUpdate(){b.textContent=Math.round(o.v)}}); });
+}});
+
+/* cta clip reveal */
+gsap.to('#ctaImg', { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top 80%', end: 'bottom bottom', scrub: true } });
+gsap.to('#ctaImg img', { scale: 1, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top 80%', end: 'bottom bottom', scrub: true } });
+
+/* ===== v2: lazy videos ===== */
+const vio = new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target;
+  if(e.isIntersecting){ if(v.dataset.src && !v.getAttribute('src')) v.src=v.dataset.src; v.play().catch(()=>{}); } else v.pause(); }),{rootMargin:'250px'});
+document.querySelectorAll('video[data-src]').forEach(v=>vio.observe(v));
+
+/* ===== v2: iris hero — the drone shot closes into a borehole ===== */
+if (!RM) {
+  const tl = gsap.timeline({ scrollTrigger:{ trigger:'#hero', start:'top top', end:'bottom bottom', scrub:true } });
+  tl.to('#iris',{ clipPath:'inset(6% 47.6% 0% 47.6% round 999px)', ease:'power2.in' },0)
+    .to('.hero-inner,.hero .cue',{ opacity:0, y:-60, ease:'none', duration:.45 },0)
+    .to('#irisCap',{ opacity:1, duration:.25 },.55);
+  const ft = document.getElementById('irisFt');
+  ScrollTrigger.create({ trigger:'#hero', start:'top top', end:'bottom bottom', onUpdate:s=>{ ft.textContent = Math.round(Math.max(0,(s.progress-.5)*2)*200)+' ft'; } });
+}
+
+/* journal: duplicate tracks for a seamless loop */
+document.querySelectorAll('.jtrack').forEach(t=>{ [...t.children].forEach(c=>{ const d=c.cloneNode(true); d.setAttribute('aria-hidden','true'); t.appendChild(d); }); });
+
+/* portals parallax */
+gsap.utils.toArray('.portal').forEach((p,i)=>gsap.fromTo(p,{y:60+i*30},{y:-30-i*30,ease:'none',scrollTrigger:{trigger:'#modes',start:'top bottom',end:'bottom top',scrub:true}}));
+
+/* night frame opens */
+const nt = gsap.timeline({ scrollTrigger:{ trigger:'#night', start:'top top', end:'bottom bottom', scrub:true } });
+nt.to('#nightFrame',{ clipPath:'inset(0% 0% 0% 0% round 0px)', ease:'none' },0).to('.nt',{ opacity:1, ease:'none', duration:.4 },.45);
+
+/* crew film parallax */
+gsap.fromTo('.cf',{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:'#crew',start:'top bottom',end:'bottom top',scrub:true}});
+
+/* telemetry console */
+(function(){
+  const c = document.getElementById('spark'), ctx = c.getContext('2d');
+  const pts = []; for (let i=0;i<120;i++){ const t=i/119; pts.push(2850 + 600*Math.pow(t,1.6) + (Math.sin(i*.9)*18) + (Math.random()*22)); }
+  let depth = 2128.05, rop = 39;
+  function draw(){
+    const r = devicePixelRatio||1, w = c.clientWidth, h = c.clientHeight; c.width=w*r; c.height=h*r; ctx.setTransform(r,0,0,r,0,0);
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle='rgba(242,237,227,.08)'; ctx.lineWidth=1;
+    for(let i=1;i<4;i++){ ctx.beginPath(); ctx.moveTo(0,h*i/4); ctx.lineTo(w,h*i/4); ctx.stroke(); }
+    const mn=2750, mx=3550, X=i=>i/(pts.length-1)*w, Y=v=>h-(v-mn)/(mx-mn)*h;
+    const g=ctx.createLinearGradient(0,0,w,0); g.addColorStop(0,'rgba(95,198,207,.9)'); g.addColorStop(.6,'rgba(240,179,126,.9)'); g.addColorStop(1,'#f0b37e');
+    ctx.beginPath(); pts.forEach((v,i)=> i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v))); ctx.strokeStyle=g; ctx.lineWidth=1.6; ctx.stroke();
+    ctx.lineTo(w,h); ctx.lineTo(0,h); ctx.closePath(); const f=ctx.createLinearGradient(0,0,0,h); f.addColorStop(0,'rgba(240,179,126,.18)'); f.addColorStop(1,'rgba(240,179,126,0)'); ctx.fillStyle=f; ctx.fill();
+    const lx=X(pts.length-1), ly=Y(pts[pts.length-1]); ctx.fillStyle='#f0b37e'; ctx.beginPath(); ctx.arc(lx-3,ly,3,0,7); ctx.fill();
+  }
+  draw(); addEventListener('resize', draw);
+  setInterval(()=>{
+    pts.shift(); const last=pts[pts.length-1]; pts.push(Math.min(3470, last + (Math.random()-.4)*14)); draw();
+    depth += .011 + Math.random()*.004; rop = 37 + Math.random()*4;
+    document.getElementById('tDepth').innerHTML = depth.toLocaleString('en-US',{maximumFractionDigits:0})+'<small>ft</small>';
+    document.getElementById('tRop').innerHTML = rop.toFixed(0)+'<small>ft/hr</small>';
+    document.getElementById('tPsi').innerHTML = Math.round(pts[pts.length-1]).toLocaleString('en-US')+'<small>psi</small>';
+  }, 1000);
+})();
+</script>
+
+<script type="module">
+/* ===== DESCENT: Three.js strata + borehole ===== */
+import * as THREE from 'three';
+const canvas = document.getElementById('gl');
+const sec = document.getElementById('descent');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false }); }
+catch(e){ canvas.style.display='none'; }
+if (renderer) {
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x080d10, 1);
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x080d10, 12, 40);
+const camera = new THREE.PerspectiveCamera(34, 1, .1, 120);
+
+const FT = 4975, U = 50;               // 4,975 ft → 50 world units
+const ftToY = ft => -ft / FT * U;
+
+/* strata: striated point layers */
+const palette = ['#9b8a70','#7d6f5c','#b0916a','#66767a','#8a755c','#56676d','#a6845c','#5e7176','#465860','#3b4b52'];
+const bounds = [0,-3,-7.5,-12,-17.5,-22,-27,-32.5,-38,-44,-56];
+const pos = [], col = [];
+const c = new THREE.Color();
+const n2 = (x,z,s)=> Math.sin(x*.21+s)*1.1 + Math.sin(x*.07+z*.3+s*2)*1.6 + Math.sin(z*.5+x*.13)*0.5;
+/* continuous contour lines, several depth rows per layer → reads as sediment bedding */
+const linePos = [], lineCol = [];
+for (let L=0; L<bounds.length-1; L++){
+  const top = bounds[L], bot = bounds[L+1], th = top-bot;
+  c.set(palette[L]);
+  const lines = Math.round(th*2.6);
+  for (let k=0;k<lines;k++){
+    const off = top - (k/lines)*th, seed = L*7.3 + k*.37;
+    for (const zRow of [-6, -2.5, 1]){
+      const b = (k===0 ? 1.25 : .55 + Math.random()*.35) * (zRow===1 ? 1 : zRow===-2.5 ? .7 : .45);
+      let px, py;
+      for (let x=-30; x<=30; x+=.35){
+        const y = off + n2(x, zRow, seed)*.32 + Math.sin(x*1.7+seed)*.03;
+        if (px !== undefined){ linePos.push(px,py,zRow, x,y,zRow); lineCol.push(c.r*b,c.g*b,c.b*b, c.r*b,c.g*b,c.b*b); }
+        px = x; py = y;
+      }
+    }
+    /* grit along the line */
+    for (let i=0;i<120;i++){ const x=-30+Math.random()*60, zr=-7+Math.random()*9; pos.push(x, off + n2(x,zr,seed)*.32 - Math.random()*th/lines, zr); const b=.6+Math.random()*.5; col.push(c.r*b,c.g*b,c.b*b); }
+  }
+}
+const lg = new THREE.BufferGeometry();
+lg.setAttribute('position', new THREE.Float32BufferAttribute(linePos,3));
+lg.setAttribute('color', new THREE.Float32BufferAttribute(lineCol,3));
+scene.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors:true, transparent:true, opacity:.7, depthWrite:false })));
+const sg = new THREE.BufferGeometry();
+sg.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+sg.setAttribute('color', new THREE.Float32BufferAttribute(col,3));
+const sm = new THREE.PointsMaterial({ size: .07, vertexColors: true, transparent: true, opacity: .8, depthWrite: false, sizeAttenuation: true });
+const strata = new THREE.Points(sg, sm); scene.add(strata);
+/* ground surface */
+const surf = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-30,.02,2.5), new THREE.Vector3(30,.02,2.5)]);
+scene.add(new THREE.Line(surf, new THREE.LineBasicMaterial({ color:0xf2ede3, transparent:true, opacity:.55 })));
+
+/* faint dust */
+const dp=[]; for(let i=0;i<1600;i++) dp.push((Math.random()-.5)*50, -Math.random()*56, (Math.random()-.5)*20);
+const dg=new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.Float32BufferAttribute(dp,3));
+scene.add(new THREE.Points(dg, new THREE.PointsMaterial({ size:.03, color:0xf2ede3, transparent:true, opacity:.25, depthWrite:false })));
+
+/* depth markers every 500 ft */
+const mk = new THREE.LineBasicMaterial({ color: 0xf2ede3, transparent: true, opacity: .12 });
+for (let f=500; f<=5000; f+=500){ const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-8,ftToY(f),2.5),new THREE.Vector3(8,ftToY(f),2.5)]); scene.add(new THREE.Line(g, mk)); }
+
+/* XtremeX borehole */
+const HX = 1.4;
+const bore = new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,1,10), new THREE.MeshBasicMaterial({ color: 0x5fc6cf }));
+bore.position.set(HX,0,2.5); scene.add(bore);
+const halo = new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,1,10,1,true), new THREE.MeshBasicMaterial({ color: 0x5fc6cf, transparent:true, opacity:.12, depthWrite:false, blending: THREE.AdditiveBlending }));
+halo.position.copy(bore.position); scene.add(halo);
+const glowTex = (()=>{ const cv=document.createElement('canvas'); cv.width=cv.height=128; const g=cv.getContext('2d'); const r=g.createRadialGradient(64,64,0,64,64,64); r.addColorStop(0,'rgba(255,255,255,1)'); r.addColorStop(.2,'rgba(150,230,236,.8)'); r.addColorStop(.5,'rgba(95,198,207,.18)'); r.addColorStop(1,'rgba(95,198,207,0)'); g.fillStyle=r; g.fillRect(0,0,128,128); return new THREE.CanvasTexture(cv); })();
+const tip = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite:false, transparent:true }));
+tip.scale.set(2.4,2.4,1); scene.add(tip);
+
+/* sparks at the bit */
+const SP=260, spPos=new Float32Array(SP*3), spVel=[];
+for(let i=0;i<SP;i++){ spVel.push(new THREE.Vector3()); }
+const spg=new THREE.BufferGeometry(); spg.setAttribute('position', new THREE.BufferAttribute(spPos,3));
+const sparks=new THREE.Points(spg,new THREE.PointsMaterial({ size:.06, color:0xbfeff2, transparent:true, opacity:.7, blending:THREE.AdditiveBlending, depthWrite:false }));
+scene.add(sparks);
+
+/* conventional offset hole (dashed, stops at ~3,700 ft) */
+const HO = -2.6;
+const off = new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1,8), new THREE.MeshBasicMaterial({ color: 0xd9d3c7, transparent:true, opacity:.5 }));
+off.position.set(HO,0,2.5); scene.add(off);
+const stopMark = new THREE.Mesh(new THREE.RingGeometry(.18,.24,32), new THREE.MeshBasicMaterial({ color:0xd9d3c7, transparent:true, opacity:0, side:THREE.DoubleSide }));
+stopMark.position.set(HO, ftToY(3700), 2.5); scene.add(stopMark);
+
+/* state */
+let progress = 0, smooth = 0, mx = 0, my = 0, visible = false;
+const hudNum = document.getElementById('depthNum'), hudDay = document.getElementById('depthDay');
+const ms = [...document.querySelectorAll('.ms')];
+function setSize(){ const w=canvas.clientWidth, h=canvas.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+setSize(); addEventListener('resize', setSize);
+addEventListener('pointermove', e => { mx = e.clientX/innerWidth-.5; my = e.clientY/innerHeight-.5; });
+new IntersectionObserver(([e]) => visible = e.isIntersecting, { rootMargin: '200px' }).observe(sec);
+
+function readProgress(){
+  const r = sec.getBoundingClientRect(); const total = r.height - innerHeight;
+  progress = Math.min(1, Math.max(0, -r.top / total));
+}
+addEventListener('scroll', readProgress, { passive: true }); readProgress();
+
+const fmt = n => Math.round(n).toLocaleString('en-US');
+function dayAt(ft){ // piecewise: collar → 200 ft at day 0; to 2,067 by 3.6; to 4,975 by 12.0
+  if (ft<=200) return 0; if (ft<=2067) return (ft-200)/(1867)*3.6; return 3.6 + (ft-2067)/(2908)*8.4;
+}
+const clock = new THREE.Clock();
+function tick(){
+  requestAnimationFrame(tick);
+  if (!visible) return;
+  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  smooth += (progress - smooth) * .08;
+  const p = Math.min(1, Math.max(0, (smooth - .04) / .9));
+  const ft = p * FT, y = ftToY(ft);
+
+  bore.scale.y = Math.max(.001, -y); bore.position.y = y/2;
+  halo.scale.y = bore.scale.y; halo.position.y = bore.position.y;
+  tip.position.set(HX, y, 2.5);
+  tip.material.opacity = .75 + Math.sin(t*9)*.25;
+
+  const oft = Math.min(ft, 3700), oy = ftToY(oft);
+  off.scale.y = Math.max(.001, -oy); off.position.y = oy/2;
+  stopMark.material.opacity = ft > 3700 ? .8 : 0;
+
+  for (let i=0;i<SP;i++){
+    const v = spVel[i], k=i*3;
+    if (spPos[k+1] === 0 || Math.random() < .03){ spPos[k]=HX; spPos[k+1]=y; spPos[k+2]=2.5; v.set((Math.random()-.5)*1.4, Math.random()*1.2, (Math.random()-.5)*1.4); }
+    spPos[k]+=v.x*dt; spPos[k+1]+=v.y*dt; spPos[k+2]+=v.z*dt; v.y -= 2.2*dt;
+  }
+  spg.attributes.position.needsUpdate = true;
+
+  const camY = y + 1.2;
+  camera.position.set(8.5 + mx*2.2 + Math.sin(t*.15)*.4, camY + 3.2 - my*1.2, 15 - p*1.5);
+  camera.lookAt(-1.2, camY - 2.2, 0);
+
+  hudNum.textContent = fmt(ft);
+  const d = dayAt(ft);
+  hudDay.textContent = `Day ${d.toFixed(1)} · ` + (ft<200?'Collar':ft<2067?'Pre-collar · coil':ft<3700?'Main hole · coil':'Beyond the offsets');
+  let active = 0; ms.forEach((m,i)=>{ if (ft >= +m.dataset.at - (i===0?0:1)) active = i; });
+  ms.forEach((m,i)=> m.classList.toggle('on', i===active));
+  renderer.render(scene, camera);
+}
+tick();
+}
+</script>
+</body>
+</html>

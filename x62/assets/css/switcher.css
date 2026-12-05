@@ -1,0 +1,86 @@
+/* ------------------------------------------------------------------
+   Design switcher — shared by all three concept pages.
+   A slim vertical pill on the right edge, vertically centred, so it
+   never covers page content. Faded until hovered/focused, when each
+   concept's name slides out. Pure CSS, no JavaScript.
+------------------------------------------------------------------- */
+.dsw {
+  position: fixed;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 999px;
+  background: rgba(14, 18, 20, 0.7);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  font: 500 11px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.6);
+  opacity: 0.5;
+  transition: opacity 0.25s ease;
+}
+.dsw:hover,
+.dsw:focus-within { opacity: 1; }
+
+.dsw-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  align-self: center;
+  padding: 4px 0 6px;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.dsw a {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  min-width: 26px;
+  justify-content: center;
+  padding: 0 9px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.dsw a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.dsw a:focus-visible { outline: 2px solid #3fd0e4; outline-offset: 1px; }
+.dsw a[aria-current="page"] { background: #fff; color: #0e1214; }
+
+/* Concept names stay hidden until the pill is hovered/focused */
+.dsw a span {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.3s ease;
+}
+.dsw:hover a span,
+.dsw:focus-within a span { max-width: 110px; }
+
+@media (max-width: 640px) {
+  .dsw {
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    flex-direction: row;
+    padding: 4px;
+  }
+  .dsw-label { writing-mode: horizontal-tb; transform: none; padding: 0 8px 0 10px; }
+  .dsw:hover a span,
+  .dsw:focus-within a span { max-width: 0; }
+}
+
+@media print { .dsw { display: none; } }
